@@ -7,6 +7,7 @@ import {centers} from '../lib/markets';
 const cities={
   Badnagar:['Madhya Pradesh',58,147], Betul:['Madhya Pradesh',165,189],
   Bhagalpur:['Bihar',253,119], Bina:['Madhya Pradesh',162,135],
+  Chhatarpur:['Madhya Pradesh',195,135], Tonk:['Rajasthan',62,129],
   Dewas:['Madhya Pradesh',143,166], Firozabad:['Uttar Pradesh',157,104],
   Hisar:['Haryana',70,78], Newai:['Rajasthan',59,114],
   Puducherry:['Puducherry',173,275], Ujjain:['Madhya Pradesh',60,169]

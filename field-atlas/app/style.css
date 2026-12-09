@@ -128,3 +128,5 @@ footer {padding-top:8px}
   .lead-rows li>span {grid-column:1/-1}
   .lead-rows select {min-height:44px}
 }
+
+.sitepin.approximate{border:2px dashed #354856;background:#e1eff7;color:#172732}.leaflet-popup-content:has(button){max-height:240px;overflow:auto}

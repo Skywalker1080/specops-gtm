@@ -12,7 +12,7 @@ import statePaths from './state-paths.json';
 
 const stateNames=new Map(statePaths.map(([name])=>[name.toLowerCase(),name]));
 for (const [alias,name] of Object.entries({'nct of delhi':'Delhi','new delhi':'Delhi','orissa':'Odisha','pondicherry':'Puducherry','jammu & kashmir':'Jammu and Kashmir','andaman and nicobar islands':'Andaman and Nicobar'})) stateNames.set(alias,name);
-const originalStates={Badnagar:'Madhya Pradesh',Betul:'Madhya Pradesh',Bhagalpur:'Bihar',Bina:'Madhya Pradesh',Dewas:'Madhya Pradesh',Firozabad:'Uttar Pradesh',Hisar:'Haryana',Newai:'Rajasthan',Puducherry:'Puducherry',Ujjain:'Madhya Pradesh'};
+const originalStates={Chhatarpur:'Madhya Pradesh',Tonk:'Rajasthan',Badnagar:'Madhya Pradesh',Betul:'Madhya Pradesh',Bhagalpur:'Bihar',Bina:'Madhya Pradesh',Dewas:'Madhya Pradesh',Firozabad:'Uttar Pradesh',Hisar:'Haryana',Newai:'Rajasthan',Puducherry:'Puducherry',Ujjain:'Madhya Pradesh'};
 
 const queueDecisions = ['Priority outreach', 'Qualification call', 'Targeted verification'];
 export const pageSize = 40;
@@ -82,7 +82,7 @@ export async function fieldSite(manager,city,id) {
 export async function fieldMarkers(manager,options) {
   if(!options.city)return [];
   const sql=db();
-  return sql`select city,id,name,lat,lon from ${hubDirectory(sql,manager)}
+  return sql`select city,id,name,lat,lon,label from ${hubDirectory(sql,manager)}
     where ${filters(sql,{...options,pins:true})} and
     ${options.scope==='all'?sql`true`:sql`decision in ${sql(queueDecisions)}`} order by id`;
 }
@@ -93,5 +93,7 @@ export async function fieldBrief(manager,city,id) {
   const people=await sql`select name,role,phone,channel from field_hubs.contacts(${manager.tokenDigest},${city},${id})
     order by (phone is not null) desc,name`;
   const [assignment]=await sql`select stage from field_hubs.lead_progress(${manager.tokenDigest}) where city=${city} and id=${id}`;
-  return {...row,people,stage:assignment?.stage};
+  const emails=await sql`select name,email from field_hubs.work_emails(${manager.tokenDigest},${city},${id})`;
+  return {...row,email:emails.find(e=>e.name===null)?.email,
+    people:people.map(p=>({...p,email:emails.find(e=>e.name===p.name)?.email})),stage:assignment?.stage};
 }

@@ -15,3 +15,11 @@ The source schema reference in `db/source-schema-reference.sql` captures columns
 ## Inline stage updates · 2026-12-09
 
 Worksite map and Lead progress now share tab navigation. Managers can save a stage by selecting it in the list, stay in the current filtered view, and open History for the full change record.
+
+## Chhatarpur, Tonk and nationwide map coverage · 2026-12-09
+
+The national map labels Chhatarpur and Tonk as hubs. The two expanded city workbooks supplied 185 businesses and 74 contacts. Eight matching hospitals use their existing national IDs. Visit briefs include published workbook email addresses.
+
+City maps group leads that share a location. Dashed markers represent approximate postal areas, localities, cities or states. Field staff can search the published address from an approximate marker. Worksite pins retain coordinate-based directions. The December backfill matched Overture Maps listings and used GeoNames for approximate areas. Geography references are bound to the original lead name and address so edited leads do not silently retain a stale match.
+
+Apply `db/lead-map.sql` before deploying this version. Production verification covered hub marker counts, named contact email display and the signed-out directory response.

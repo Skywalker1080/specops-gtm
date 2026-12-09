@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import L from 'leaflet';
+import {isApproximate} from '../lib/map-links';
 import {centers} from '../lib/markets';
 export default function MapView({results,city,site,setSite}) {
   const host=useRef(null), map=useRef(null), handlers=useRef({}), picking=useRef(false);
@@ -32,7 +33,7 @@ export default function MapView({results,city,site,setSite}) {
     const locations=new Map();
     for(const r of results) {
       if(!r.point || r.city.trim().toLowerCase()!==focusCity.trim().toLowerCase())continue;
-      const key=r.point.slice(0,2).join(',');
+      const key=[...r.point.slice(0,2),isApproximate(r.point)].join(',');
       if(!locations.has(key))locations.set(key,[]);
       locations.get(key).push(r);
     }
@@ -40,11 +41,12 @@ export default function MapView({results,city,site,setSite}) {
       const xy=sites[0].point.slice(0,2);
       const selected=sites.some(r=>r.id===site?.id && r.city===site?.city);
       const shared=sites.length>1;
-      const label=shared?sites.length+' worksites at this pin':sites[0].name;
+      const approximate=isApproximate(sites[0].point);
+      const label=approximate?(shared?sites.length+' leads':sites[0].name)+' · '+sites[0].point[2]:shared?sites.length+' worksites at this pin':sites[0].name;
       const size=shared?22:selected?14:10;
       bounds.push(xy);
       const marker=L.marker(xy,{title:label,alt:label,icon:L.divIcon({
-        className:['sitepin',selected?'selected':'',shared?'shared':''].join(' '),
+        className:['sitepin',selected?'selected':'',shared?'shared':'',approximate?'approximate':''].join(' '),
         html:shared?String(sites.length):'',iconSize:[size,size]
       })}).bindTooltip(title(label)).addTo(group);
       if(shared) {
@@ -58,7 +60,7 @@ export default function MapView({results,city,site,setSite}) {
         marker.bindPopup(menu);
       } else marker.on('click',()=>handlers.current.setSite(sites[0]));
     }
-    if(site?.point)m.setView(site.point.slice(0,2),17,{animate:false});
+    if(site?.point)m.setView(site.point.slice(0,2),isApproximate(site.point)?12:17,{animate:false});
     else if(focusCity && bounds.length && !site)m.fitBounds(bounds,{padding:[30,30],maxZoom:15,animate:false});
     else if(focusCity && centers[focusCity])m.setView(centers[focusCity],13,{animate:false});
     else if(bounds.length)m.fitBounds(bounds,{padding:[40,40],maxZoom:14});
