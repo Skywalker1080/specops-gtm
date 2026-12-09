@@ -1,6 +1,8 @@
 import {notFound,redirect} from 'next/navigation';
 import {db} from '../../lib/database';
 import {currentManager} from '../../lib/session';
+import AtlasTabs from '../AtlasTabs';
+import LeadRows from './LeadRows';
 import {saveStage} from './save';
 
 export const dynamic='force-dynamic';
@@ -19,7 +21,7 @@ export default async function Progress({searchParams}){
   const history=selected?await sql`select * from field_hubs.stage_history(${token},${selected.city},${selected.id}) order by revision desc`:[];
   const cities=[...new Set(leads.map(row=>row.city))].sort();
   const rows=leads.filter(row=>(!p.stage||row.stage===p.stage)&&(!p.hub||row.city===p.hub));
-  return <main className="progress"><header className="heading"><h1>{manager.hub_name} <span>/ Lead progress</span></h1><a href="/">Worksite map</a></header>
+  return <main className="progress"><header className="heading"><h1>{manager.hub_name} <span>/ Lead progress</span></h1></header><AtlasTabs active="progress"/>
     {selected?<><a href="/progress">← All assigned leads</a><section className="stagepanel">
       <small>{selected.city}</small><h2>{selected.name}</h2><p>Current stage · <strong>{selected.stage}</strong></p>
       <form action={saveStage} key={selected.revision}>
@@ -31,6 +33,7 @@ export default async function Progress({searchParams}){
     </section><h2>Change history</h2>{history.length?<ol>{history.map(e=><li key={e.revision}><strong>{e.previous_stage} → {e.stage}</strong><small>{e.actor} · {formatDate(e.changed_at)} IST</small></li>)}</ol>:<p>No stage changes recorded yet.</p>}</>:
     <><form className="filters" action="/progress"><label>Stage<select name="stage" defaultValue={p.stage||''}><option value="">All stages</option>{stages.map(s=><option key={s}>{s}</option>)}</select></label>
       {cities.length>1&&<label>Hub<select name="hub" defaultValue={p.hub||''}><option value="">All hubs</option>{cities.map(c=><option key={c}>{c}</option>)}</select></label>}<button>Apply filters</button></form>
-      <p>{rows.length} assigned leads · Latest changes first</p><ul>{rows.map(r=><li key={JSON.stringify([r.city,r.id])}><a href={'/progress?'+new URLSearchParams({city:r.city,id:r.id})}><span><strong>{r.name}</strong><small>{r.city}{r.actor && ' · '+r.actor+' · '+formatDate(r.changed_at)+' IST'}</small></span><b>{r.stage}</b></a></li>)}</ul></>}
+      <p>{rows.length} assigned leads · Latest changes first</p><LeadRows rows={rows.map(r=>({city:r.city,id:r.id,name:r.name,stage:r.stage,revision:r.revision,
+        description:r.city+(r.actor?' · '+r.actor+' · '+formatDate(r.changed_at)+' IST':'')}))}/></>}
   </main>;
 }
