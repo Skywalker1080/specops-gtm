@@ -9,3 +9,5 @@ Keep subsequent app changes and their SQL in the same commit. Record user-visibl
 ## Lead progress · 2026-12-09
 
 Managers can update assigned leads from a visit brief or the Lead progress page. HQ can filter assignments by hub and stage and inspect timestamped changes. Apply `db/lead-progress.sql` before deploying this version.
+
+The source schema reference in `db/source-schema-reference.sql` captures columns, constraints and view definitions for the ten upstream city and national relations. Use it to review schema changes alongside the application migrations.
