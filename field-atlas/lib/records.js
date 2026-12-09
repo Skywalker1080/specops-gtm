@@ -92,5 +92,6 @@ export async function fieldBrief(manager,city,id) {
   if(!row)return null;
   const people=await sql`select name,role,phone,channel from field_hubs.contacts(${manager.tokenDigest},${city},${id})
     order by (phone is not null) desc,name`;
-  return {...row,people};
+  const [assignment]=await sql`select stage from field_hubs.lead_progress(${manager.tokenDigest}) where city=${city} and id=${id}`;
+  return {...row,people,stage:assignment?.stage};
 }

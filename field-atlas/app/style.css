@@ -106,3 +106,13 @@ footer {padding-top:8px}
 .login form,.login label {display:grid;gap:8px}
 .login form {margin-top:24px;gap:16px}
 .login input {min-height:44px;font-size:16px}
+.progress label,.progress small {display:block}
+.progress select {display:block;margin-top:4px}
+.progress form {display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin:12px 0}
+.progress ul,.progress ol {list-style:none;padding:0}
+.progress li,.stagepanel {border:1px solid var(--border);background:var(--surface);padding:12px}
+.progress li+li {border-top:0}
+.progress li a {display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none}
+.progress li b {font:500 12px var(--mono);text-align:right}
+.progress a,.heading a {color:var(--text)}
+.stagepanel {margin:12px 0 24px}
