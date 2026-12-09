@@ -1,0 +1,9 @@
+.DS_Store
+.env*
+!.env.example
+/output/
+/outputs/
+/sites/
+*.xlsx
+*.docx
+/field-atlas/data/*.json
