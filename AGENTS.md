@@ -1,80 +1,43 @@
-# Abundance Robotics field lead brief
+# SPEC OPS GTM
 
-Use this context before every Abundance Robotics lead run in this project. Start with the categories requested for the run. Use the partner priorities below to decide which worksites and roles to pursue within that scope.
+SPEC OPS collects egocentric data, or first-person recordings of ordinary skilled work, for major tech companies that train physical AI models.
 
-The agency arranges commercial worksites and consenting skilled workers. Abundance Robotics supplies the head-mounted recording hardware. First-person footage of ordinary skilled work supports robotics research and internal use.
+We work on the SPEC OPS GTM team. We find and qualify leads across India and manage relationships with well-connected people who can introduce us to more leads.
 
-## Current agency search categories
+## Lead-finding skills
 
-| Category | Partner priority | What the operator should establish |
-| --- | --- | --- |
-| Repair shops | High | Look for an active repair bench or vehicle bay. Ask who diagnoses faults, replaces or fits parts, and tests the finished repair. |
-| Wet labs | Normal for private QC and materials labs | Ask what staff prepare, set up or calibrate on site. A sample collection counter alone gives no evidence of bench work. Pharma and biotech sites require prior written approval. |
-| Hospitals | Prior written approval required. No priority tier assigned. | The agency researches hospitals. Ask administration whether a separate biomedical equipment or facilities workshop exists. Establish its work and approval path before planning a recording. |
+Use `gtm-v2` for standard lead runs and `specops-leads-playbook` for legacy workbook runs. Follow the selected skill for the workflow and required reading.
 
-## What qualifies a task
+For v3 or v3.1 requests use the [gtm-v3 skill](.agents/skills/gtm-v3/SKILL.md). Follow its [fixed scoring bands](docs/gtm-v3/online-scoring.md) and [routing rules](docs/gtm-v3/routing.md), including its narrower manual review queue.
 
-Look for a worker using judgment during a real job, such as finding why a scooter will not start or setting up a CNC job and checking its first piece. Apply the partner’s five-minute test. If a newcomer could do the task properly after five minutes of instruction, exclude it.
+Include a Green, Yellow and Red count table in GTM run reports. For Jaipur DDS second passes, recheck Yellow sites for promotion using the fixed rubric. Keep unresolved Yellows in research follow-up. Send Pranav only Red cases that meet the manual-verification gates.
 
-Exclude staged, slowed-down or acted work, waiting, routine cleaning, sorting, folding, packing, stacking and repetitive line feeding.
+For other workflows, finish lead research with a human review before publication. Send Pranav a deduplicated list in the current conversation of every unverified, yellow or red prospect. Include the score, address, Google Maps link or missing pin, sources, available contacts, open question and proposed action. Use the run’s bands. For Trichy DDS, yellow is 45–69 and red is below 45. Record his findings separately from online evidence, revise scores and check duplicates before releasing approved sites. Count feedback already provided as review and keep unanswered cases pending. See [the review procedure](docs/gtm-v3/human-review.md).
 
-## Recording boundaries
+## Factory outreach
 
-Obtain prior written approval for homes, hospitals and clinics, pharmacies, schools and anywhere with children, government offices, places of worship, banks, and pharma or biotech units. The brief specifies commercial premises and separately flags homes for prior approval. Keep residential leads outside routine site sourcing.
+For pipeline setup, sending and tracking, follow the [HubSpot workflow](docs/outreach/hubspot.md). Supabase remains the lead source. HubSpot tracks contacted factories only.
 
-Secure signed site permission and individual worker consent before the first clip. Keep customers and bystanders outside the camera view. Bathrooms and changing rooms are always excluded.
+For egoMOM outreach, use the [specops-outreach instructions](.codex/agents/specops-outreach.toml) and [message template](docs/outreach/factory-first-contact.md). When the user asks to run specops-outreach, invoke that project agent if available. Otherwise apply the same instructions directly. Research and drafting do not authorise sending.
 
-Source: “For Partners — Unlocking Abundance, together,” sections 01, 03–05. The current three-category focus and hospital workshop approach come from the agency’s project instructions.
+Before drafting egoMOM cold emails or LinkedIn messages to factory owners, read and follow the [factory outreach framework](docs/egomom-factory-outreach.md). Research all five context layers, then use the four steps in order and keep each message under 100 words.
 
-## Industry priorities and skilled work
+## Current lead categories
 
-Use these partner tiers when choosing industries for a run. At a specific factory, apply the more detailed factory table on the next page. Source: partner brief, section 03.
+- **Repair shops** — Skilled bench or vehicle repair.
+- **Wet labs** — Private QC and materials labs. Pharma and biotech require prior written approval.
+- **Hospitals** — Research biomedical equipment or facilities workshops. Recording requires prior written approval.
 
-| Tier | Industry | Work to look for |
-| --- | --- | --- |
-| High | Repair services | Fault finding, teardown, parts replacement and testing in phone, appliance, watch, instrument, bicycle or lock repair. |
-| High | Automotive and transport | Vehicle diagnosis, engine or brake work, alignment, panel repair and electrical work. |
-| High | Industrial manufacturing | Machine setup and changeover, repair, rework, measurement and inspection. |
-| High | Construction and hardware trades | Measurement, cutting, fitting, wiring, plumbing, welding and finishing. |
-| High | Warehousing and logistics | Repair of forklifts, conveyors and dock equipment, or cold-room servicing. |
-| High | Data centre and telecom | Rack builds, cable termination, fibre splicing, testing and hardware swaps. |
-| High | Energy and utilities | Installing and commissioning solar, generator, pump or electrical equipment. Panel work and fault repair. |
-| Normal | Food and beverage production | Skilled dough and pastry work, butchery, cake decorating, or equipment setup and repair. |
-| Normal | Clothing and fashion | Pattern making, cutting, fitting, alterations and machine repair. |
-| Normal | Creative workshops | Joinery, stone setting, pottery throwing, finishing and upholstery. |
-| Normal | Printing and design | Press setup, colour matching, plate mounting and die-cut setup. |
-| Normal | Agriculture and farming | Grafting, pruning, irrigation repair and equipment maintenance. |
-| Normal | Beauty and personal care | Precision cuts, colour correction and nail art. |
-| Normal | Sports, recreation and events | Equipment servicing, racket stringing and event rigging. |
-| Normal | Laboratory | Sample preparation, instrument setup and calibration in private QC and materials labs only. |
-| Low | Retail and consumer goods | Key cutting, counter repairs, fitting and installation. |
-| Low | Hospitality | Equipment and room maintenance, repairs and event rigging. |
-| Low | Cleaning and sanitation | Commercial machine setup, stain treatment and pest treatment. |
+## Project docs index
 
-## Factory types and roles
+Open the docs relevant to the task or required by the selected skill.
 
-Ask first for maintenance technicians, electricians, machine setters, welders and quality inspectors. Identify the skilled jobs around the production line. A factory offering only repetitive work is outside scope. Source: partner brief, sections 02 and 04.
-
-| Tier | Factory type | Roles to ask for |
-| --- | --- | --- |
-| High | Machine shop and CNC | Machinist, CNC setter, tool-room technician, quality inspector |
-| High | Electronics and PCB | Electronics technician, rework operator, test technician |
-| High | Wire harness and cable | Harness assembler, crimping technician, tester |
-| High | Motors, pumps and appliances | Assembly technician, test technician |
-| High | Metal fabrication and hardware | Welder, fabricator, die and tool maker, grinder |
-| Normal | Auto components | Maintenance technician, machine setter, quality inspector |
-| Normal | Food processing | Maintenance technician, process operator, butcher |
-| Low | Plastic, packaging and paper | Mould setter, maintenance technician, electrician |
-| Low | Garment, textile and footwear | Sewing machine mechanic, pattern master, cutting master, sample tailor |
-
-## Factory planning
-
-The partner describes a three-day run at one factory, with capacity for up to 200 workers per day. Obtain the exact skilled headcount for each job before planning. The daily capacity is a ceiling, not a minimum site size.
-
-## What the partner needs for a site handoff
-
-Collect the business name, GST number and site address, what the business does, total people at that location, exact skilled headcount by job, shift timings, and the name and phone number of the person authorized to sign site permission. Source: partner brief, section 05.
-
-Keep the standard Sources, Businesses and People workbook schema during discovery. Use the handoff details when qualifying an interested site. A published specialist or manager can be a useful first contact even when someone else must sign.
-
-When scoring a supplied lead list for CNC machining, precision tool rooms and machine shops, wet labs and diagnostics, or hospitals and health facilities, use [the field lead scoring rubric](LEAD_SCORING.md).
+- [SpecOps GTM field guide](docs/specops-gtm-guide.html) — Read before lead runs for sourcing, task qualification, site approvals, and recording rules.
+- [Factory referrals and hard tasks](docs/factory-hard-task-guide.md) — Identify suitable factories, understand what qualifies as a hard task, and ask for a site introduction.
+- [What to record by workplace](docs/specops-what-to-record-by-workplace.md) — Check skilled tasks to record and routine work to exclude by workplace.
+- [SpecOps GTM workflow](docs/specops-gtm-workflow.html) — See the lead pipeline from source discovery through publication and review.
+- [GTM workflow decisions](docs/gtm-workflow-decisions.md) — Look up agreed categories, branch checks, research decisions, and publishing steps.
+- [Hub Operation Workflow](docs/specops-hub-operation-workflow.txt) — Look up hub roles, onboarding, daily operations, data flow, payments, and escalation.
+- [How to set up a new SPEC OPS city](docs/city-setup/how-to-set-up-a-new-spec-ops-city.md) — Get the short checklist from choosing a City Lead to launching the hub.
+- [SPEC OPS rate cards](docs/specops-rate-cards.md) — Check DDS and factory pay by role and see which referral rates are pending.
+- [SPEC-OPS visual design guide](docs/spec-ops-visual-design.md) — Read when creating or revising a project visualization.

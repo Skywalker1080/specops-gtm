@@ -1,0 +1,4 @@
+interface:
+  display_name: "SPEC OPS GTM v3.1"
+  short_description: "Research and qualify DDS and Factory leads with fixed v3.1 rules"
+  default_prompt: "Use $gtm-v3 to plan a v3.1 lead run and present the sources for approval."
