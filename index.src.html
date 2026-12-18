@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en" data-register="blueprint"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GTM pipeline · SPEC OPS</title><link rel="stylesheet" href="kit.css" data-ve-kit>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d0d0d;color:#fafafa;font:15px/1.55 Geist,"Helvetica Neue",sans-serif}main,header{max-width:992px;margin:auto;padding:0 24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #393939;height:62px}header b{letter-spacing:.14em}header span,small,code,.mono,th{font:12px/1.5 ui-monospace,Menlo,monospace;color:#bbb}main{padding-bottom:70px}h1,h2,h3,p,figure{margin:0}h1{font:500 clamp(34px,5vw,50px)/1.1 "Red Hat Text",Geist,sans-serif;letter-spacing:-.045em}h2{font-size:24px;font-weight:500;letter-spacing:-.025em}h3{font-size:20px;font-weight:500}section{margin-top:40px}section>p,figcaption{color:#bbb;margin:8px 0 16px}nav,.choices,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin:18px 0}a{color:#ddd;text-underline-offset:4px}nav a{margin-right:16px}button{font:inherit;background:#181818;color:#ddd;border:1px solid #515151;padding:7px 12px;cursor:pointer}button:hover,button:focus-visible{border-color:#fafafa}button[aria-pressed=true]{background:#ddd;color:#111}figure{padding:0;background:none;border:0}#map{background:#141414;border:1px solid #373737;overflow-x:auto}svg{width:100%;min-width:660px;display:block}svg text{font:13px Geist,sans-serif;fill:#ddd}svg .kind{font:9px ui-monospace,monospace;letter-spacing:1px;fill:#aaa}.edge{fill:none;stroke:#666;stroke-width:1.3}.node rect{fill:#1e1e1e;stroke:#757575}.node{cursor:pointer}.node[aria-pressed=true] rect,.node:focus rect{fill:#eee;stroke:#eee}.node[aria-pressed=true] text,.node:focus text{fill:#181818}.detail{border:1px solid #444;border-top:0;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.detail p{margin:5px 0 10px}.state{border-left:1px solid #444;padding-left:20px}.controls{margin-top:14px}.controls button:disabled{opacity:.35}.choices{margin-top:12px}.choices button{font-size:13px}.matrix{border-collapse:collapse;width:100%;margin:12px 0}th,td{padding:8px 10px;border-bottom:1px solid #333;text-align:left}.bar{display:inline-block;vertical-align:middle;height:6px;background:#ababab;margin-left:8px;width:calc(var(--n)*2px)}.g{color:#85c598}.y{color:#e1b979}.r{color:#e69a94}.chain{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:14px 0}.chain span{border:1px solid #555;padding:8px 12px}.chain b{align-self:center;color:#999}.history{border-left:1px solid #777;padding-left:18px}.history article{margin-top:20px}.history article p{max-width:80ch;color:#bbb}.refs{border-top:1px solid #333;padding-top:16px}figcaption{font-size:13px}button,a,[role=button]{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:2px}@media(max-width:620px){.detail{grid-template-columns:1fr}.state{border-left:0;border-top:1px solid #444;padding:10px 0 0}.bar{width:calc(var(--n)*.8px)}section{margin-top:28px}th,td{padding:6px}.controls button,.choices button{min-height:44px}}
+
+.graph-head{display:flex;justify-content:space-between;background:#181818;border:1px solid #393939;padding:10px 16px;font:11px ui-monospace,monospace;letter-spacing:.12em;color:#bbb}
+#flow{position:relative;isolation:isolate;height:1490px;background-color:#101010;background-image:radial-gradient(#303030 .8px,transparent .8px);background-size:16px 16px;border:1px solid #393939;border-top:0}
+#wires{position:absolute;inset:0;width:100%;height:100%;min-width:0;pointer-events:none}
+.wire{stroke:#737373;stroke-width:1.4;fill:none;marker-end:url(#tip)}.wire.branch{stroke-dasharray:4 4;stroke:#707070}.wire.out{stroke:#eee;stroke-width:2.4}.wire.dim{opacity:.22}
+.station{position:absolute;width:clamp(105px,25%,210px);transform:translateX(-50%);z-index:1}.station.open{z-index:5}
+.stop{width:100%;min-height:68px;display:grid;align-content:center;gap:3px;text-align:left;padding:9px 12px;color:#eee;background:#1c1c1c;border:1px solid #727272;line-height:1.2}.stop small{font:10px ui-monospace,monospace;letter-spacing:.09em}.stop strong{font-size:clamp(14px,2vw,18px);font-weight:500}.open .stop{border-color:#eee;background:#ededed;color:#181818}.open .stop small{color:#444}.person .stop{border-style:dashed}.person .stop small{color:#e1b979}.person.open .stop small{color:#664b1f}
+.tipbox{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#202020;color:#fafafa;border:1px solid #a4a4a4;padding:14px;width:min(290px,83vw);box-shadow:0 8px 20px #0008}.left .tipbox{left:0;transform:none}.right .tipbox{left:auto;right:0;transform:none}.tipbox p{margin:0 0 10px;line-height:1.45;font-size:14px}.tipbox small{display:block;font-size:10px;letter-spacing:.1em}.tipbox .routes{border-top:1px solid #555;padding-top:6px}.routes button{display:block;background:none;border:0;padding:4px 0;text-align:left;text-decoration:underline;font-size:13px}.lanes{display:flex;justify-content:space-between;padding:10px 12px;color:#aaa;font:9px ui-monospace,monospace;letter-spacing:.07em}
+@media(max-width:600px){#flow{height:1510px}.station{width:28%}.stop{padding:6px;min-height:70px}.tipbox{width:min(238px,75vw)}.routes button{min-height:38px}.stop small{font-size:8px}.graph-head{padding:8px}}
+
+#flow{height:1050px}.station{width:clamp(96px,22%,156px)}.stop{min-height:45px;padding:5px 9px;gap:2px}.stop small{font-size:8px}.stop strong{font-size:13px}.tipbox{width:min(334px,83vw);padding:12px;max-height:65vh;overflow:auto;overscroll-behavior:contain}.tipbox small{font-size:9px;text-transform:uppercase}.tipbox p,.tipbox pre{font-size:12px;line-height:1.45;margin:2px 0 8px}.tipbox pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111;padding:8px;color:#eee}.routes button{font-size:12px}#schema details{border-bottom:1px solid #444;padding:10px 0}#schema summary{cursor:pointer;font-weight:500}#schema p{font-size:14px}#schema code{line-height:1.9;color:#ddd;overflow-wrap:anywhere}body{font-size:14px}h1{font-size:clamp(27px,4vw,39px)}
+@media(max-width:600px){.station{width:28%}.stop{min-height:44px;padding:4px}.stop strong{font-size:12px}.tipbox{width:min(264px,80vw)}}
+.tipbox details{border-top:1px solid #555;padding:6px 0}.tipbox summary,.tipbox label,.tipbox select{font-size:12px}.tipbox summary{cursor:pointer}.tipbox select{max-width:100%;color:#fafafa;background:#222;padding:4px}.tipbox details pre{margin-top:6px}.sheet-change{border-bottom:1px solid #666;margin-bottom:10px;padding-bottom:8px}.sheet-change strong{display:block;margin:3px 0}.header-list{font:12px/1.65 ui-monospace,monospace;padding-left:3em;margin:5px 0}.sheet-change small,#schema-files small{overflow-wrap:anywhere;display:block}.sheet-change summary{overflow-wrap:anywhere}
+#flow{height:auto;display:grid;padding:0 16px;gap:0;background:#111}
+
+.graph-scroll{overflow-x:auto;border:1px solid #393939}
+#flow{display:block;position:relative;padding:0;border:0;width:100%;min-width:680px;height:auto;aspect-ratio:880/1330;background-color:#111;background-image:radial-gradient(#303030 .8px,transparent .8px);background-size:16px 16px}
+#flow .station{position:absolute;width:18.18%;transform:translate(-50%,-50%)}
+#flow .stop{height:100%;min-height:0}
+#flow .tipbox{width:min(300px,74vw)}#flow .near-end .tipbox{top:auto;bottom:100%}
+#flow .station.left .tipbox{left:0;transform:none}
+#flow .station.right .tipbox{right:0;left:auto;transform:none}
+#wires{width:100%;height:100%;min-width:0;pointer-events:none}
+.track .halo{fill:none;stroke:#111;stroke-width:6}
+.track .line{fill:none;stroke:#aaa;stroke-width:1.65}
+.track.return .line{stroke:#999;stroke-dasharray:5 4}
+.track text{fill:#cfcfcf;font:11px ui-monospace,monospace;paint-order:stroke;stroke:#111;stroke-width:5;stroke-linejoin:round}
+.track.muted{opacity:.15}.track.selected .line{stroke:#fff;stroke-width:2.8}.track.selected text{fill:white}
+@media(max-width:600px){#flow .stop strong{font-size:11px}}
+
+.excel{margin:16px 0 24px;border:1px solid #35423c;background:#111815}.filebar,.tabbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 12px;background:#18221d}.filebar strong{font:600 14px ui-monospace,monospace}.grid-scroll{overflow-x:auto}.grid-scroll table{border-collapse:collapse;width:max-content;min-width:100%;font:12px ui-monospace,monospace}.grid-scroll td,.grid-scroll th{padding:7px 12px;border:1px solid #38423c;white-space:nowrap}.grid-scroll th{text-align:center;background:#202823;color:#aab8af}.grid-scroll tbody tr:first-child td{background:#22382c;color:#f1faf4}.grid-scroll tbody tr:last-child td{height:25px}.tabbar{justify-content:flex-start;flex-wrap:wrap}.tabbar b{border-bottom:2px solid #88ba9b;font-size:12px}.excel figcaption{padding:7px 12px;margin:0}.gate-label{fill:#b8dac4!important;font:bold 11px ui-monospace,monospace!important}.gate-mark{fill:#18271c;stroke:#a4ceaf;stroke-width:1.5}.checks{padding:0;list-style:none}.checks li{padding:10px 0;border-bottom:1px solid #353535}.checks code{display:block;color:#b8dac4}
+</style></head><body><header><b>SPEC OPS</b><span>GTM / v3.1</span></header><main><section><h1>How a lead reaches the city workbook</h1><p>Follow a worksite from discovery to the city workbook. Hover, focus or tap a step to see its evidence, Excel fields and next decisions.</p><nav><a href="#graph">Run graph</a><a href="#validators">Validators</a><a href="#schema">Excel sheets</a><a href="#scores">Scoring</a><a href="#waterfall">Enrichment</a><a href="#versions">Changelog</a></nav>
+<figure id="graph"><div class="graph-head"><span>RUN GRAPH</span><span>↓ &nbsp; v3.1</span></div><div class="graph-scroll"><div id="flow"><svg id="wires" viewBox="0 0 880 1330" aria-hidden="true"><defs><marker id="route-tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#ddd"/></marker></defs></svg></div></div><figcaption>Each step shows its Excel handoff. The illustrative JSON describes agent state separately. The intake examples use a proposed confidence gate. Solid arrows move work forward. Dashed arrows return for another check. Hover or focus a step to highlight its outgoing paths. On a small screen, swipe the canvas sideways.</figcaption></figure></section>
+<section id="validators"><h2>When each check runs</h2><p>Each diamond on the graph is a checkpoint. A failure stops the handoff. The agent reads the error, fixes the reported evidence or file, and reruns that check.</p><ol class="checks">
+<li><strong>Source list saved</strong> · Check headers, unique source IDs and usable source references before scraping.<code>workbooks.py sources "$RUN"</code></li>
+<li><strong>Raw TAM saved</strong> · Check headers, business names and links to valid source IDs before cleaning.<code>workbooks.py tam "$RUN"</code></li>
+<li><strong>Cleaned TAM saved</strong> · Run the same TAM checks on cleaned-tam.xlsx before enrichment.<code>workbooks.py cleaned-tam "$RUN"</code></li>
+<li><strong>City workbook updated</strong> · Validate this run’s batch, merge by stable site ID, then validate the saved city workbook on every run.<code>workbooks.py final "$BATCH" → workbooks.py merge "$RUN" --batch "$BATCH" → workbooks.py final "$CITY/final-leads.xlsx"</code></li>
+<li><strong>Approved rows ready for production</strong> · Every outgoing score must match the saved Total score and be at least 60. The listing and checked directions must point to the same branch Place ID. One failure blocks the entire release. A passing receipt identifies the checked manifest.<code>production.py "$CITY/final-leads.xlsx" "$MANIFEST"</code></li></ol></section>
+<section id="schema"><h2>Excel templates</h2><p>Row 1 shows the exact headers in each saved template. The two run snapshots feed one cumulative city workbook.</p><figure class="excel"><div class="filebar"><strong>sources.xlsx</strong><small>4 columns</small></div><div class="grid-scroll" tabindex="0" role="region" aria-label="sources worksheet, horizontally scrollable"><table aria-label="Sources template"><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Source ID</td><td>Source name</td><td>Search query</td><td>Source URL</td></tr><tr><th scope="row">2</th><td></td><td></td><td></td><td></td></tr></tbody></table></div><div class="tabbar"><b>Sources</b><code>&lt;City&gt;/&lt;run&gt;/sources.xlsx</code></div><figcaption>One row per source. Validate before scraping.</figcaption></figure><figure class="excel"><div class="filebar"><strong>tam.xlsx</strong><small>9 columns</small></div><div class="grid-scroll" tabindex="0" role="region" aria-label="tam worksheet, horizontally scrollable"><table aria-label="TAM template"><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th></tr></thead><tbody><tr><th scope="row">1</th><td>Source ID</td><td>Listing URL</td><td>Business name</td><td>Address</td><td>Description</td><td>Google Maps link</td><td>Phone</td><td>Email</td><td>Website</td></tr><tr><th scope="row">2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><div class="tabbar"><b>TAM</b><code>&lt;City&gt;/&lt;run&gt;/tam.xlsx</code></div><figcaption>One row per listing. The cleaned copy, cleaned-tam.xlsx, uses these same nine columns.</figcaption></figure><figure class="excel"><div class="filebar"><strong>final-leads.xlsx</strong><small>19 columns</small></div><div class="grid-scroll" tabindex="0" role="region" aria-label="final-leads worksheet, horizontally scrollable"><table aria-label="Leads template"><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th><th scope="col">K</th><th scope="col">L</th><th scope="col">M</th><th scope="col">N</th><th scope="col">O</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">S</th></tr></thead><tbody><tr><th scope="row">1</th><td>Timestamp</td><td>Run ID</td><td>Business name</td><td>Lead category</td><td>Google pin</td><td>Phone</td><td>Email</td><td>Website</td><td>Named contacts</td><td>Pin score</td><td>Phone score</td><td>Website score</td><td>Email score</td><td>Site fit score</td><td>Photo score</td><td>Named contact score</td><td>Plant hiring score</td><td>Total score</td><td>Band</td></tr><tr><th scope="row">2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><div class="tabbar"><b>Leads</b><code>&lt;City&gt;/final-leads.xlsx</code></div><figcaption>One current row per site. Scroll across to inspect all score columns.</figcaption></figure></section>
+<section id="scores"><h2>Four verified checks unlock Green</h2><p>Each verified check earns its full weight. Save its evidence, date and branch match. An optional website or email can add up to five points.</p><table class="matrix"><thead><tr><th>Evidence</th><th>DDS</th><th>Factory</th></tr></thead><tbody id="weights"></tbody></table><table class="matrix"><thead><tr><th>Qualification band</th><th>DDS / 100</th><th>Factory / 90</th></tr></thead><tbody><tr><td class="g">■ Green</td><td>95–100</td><td>85–90</td></tr><tr><td class="y">△ Yellow</td><td>75–94</td><td>65–84</td></tr><tr><td class="r">× Red</td><td>0–74</td><td>0–64</td></tr></tbody></table><p>The band records evidence. The routing decision determines the next action. Save pre-scoring exclusions without a score.</p></section>
+<section id="waterfall"><h2>Green factories enter the enrichment waterfall</h2><figure><div class="chain"><span>Firecrawl</span><b>→</b><span>Clay</span><b>→</b><span>Other public sources</span></div><figcaption>Carry verified fields forward. Query the next source only for remaining gaps, then save each lookup and its result.</figcaption></figure><table class="matrix"><tr><th>Factory evidence</th><th>Reserved points</th></tr><tr><td>Named person with verified current role and factory affiliation</td><td>+8</td></tr><tr><td>Hiring verified at this plant</td><td>+2</td></tr></table><p>A Green factory at 85/90 with both findings ends at 95/100. Keep both scores. DDS skips this step.</p></section>
+<section id="versions"><h2>How the workflow changed</h2><div class="history">
+<article><small>v1 · ORIGINAL WORKBOOK</small><h3>TAM → Sources → Businesses → People</h3><p>The original four-step model organized market scope, source evidence, business records and people. The legacy workbook playbook links the three output tables with stable IDs.</p></article>
+<article><small>v2 · BRANCH QUALIFICATION</small><h3>Discover broadly → score each branch → enrich → verify</h3><p>A separate staging pool kept thin evidence for another pass. Four scoring components covered category fit (30), infrastructure (25), skilled work (30) and specialization (15). High began at 75, Medium at 40. Missing evidence could leave a branch unverified.</p></article>
+<article><small>v3 · BETA</small><h3>Approve sources → verify the branch → trial a rubric → review</h3><p>Each run documented its own weights and bands. Independent review checked borderline calls. Unverified, Yellow and Red cases went to Pranav before release. The trial made comparisons across runs difficult.</p></article>
+<article><small>v3.1 · CURRENT</small><h3>Verify six checks → route by evidence → save city state</h3><p>Fixed DDS and Factory bands make reruns comparable. A phone or pin gap now has its own route. Browser and photo evidence govern review. Green factories alone enter the waterfall. Versioned snapshots preserve history while the city workbook carries current state.</p></article></div></section>
+<section class="refs"><small>VERSION SOURCES</small><p>v1 follows the original four-step brief and legacy workbook playbook. v2 follows the installed skill and its qualification reference. v3 describes the pre-v3.1 beta instructions retained in the project discussion.</p><a href="history/legacy-workbook.md">Legacy playbook</a> · <a href="history/v2.md">v2 skill</a> · <a href="history/v2-qualification.md">v2 qualification</a> · <a href="history/v3-beta.md">v3 beta excerpts</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/.agents/skills/gtm-v3/SKILL.md">v3.1 skill</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/online-scoring.md">Rubric</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/routing.md">Routing rules</a></section></main>
+<script>
+const steps = [
+  {
+    "name": "Choose the market",
+    "what": "Start with a city, activity and lead type.",
+    "why": "These choices set the search area and decide which scoring rules apply.",
+    "input": "A request such as “Find repair shops in Jaipur.”",
+    "rules": "If the type is missing, ask: DDS or Factory?\nCreate a dated run folder. Load earlier city records.",
+    "output": "Jaipur · DDS · repair shops · run_id v3.1",
+    "kind": "START",
+    "choices": [
+      [
+        "Scope set",
+        1
+      ]
+    ]
+  },
+  {
+    "name": "Find sources",
+    "what": "List the places to search before collecting names.",
+    "why": "Using several sources helps find businesses that one directory misses.",
+    "input": "City, activity and lead type.",
+    "rules": "Include Firecrawl, Google Search, IndiaMART and public directories.\nAdd relevant local sources. Save each query or URL.",
+    "output": "sources.xlsx · one row per source or search.",
+    "kind": "RESEARCH",
+    "choices": [
+      [
+        "Plan ready",
+        2
+      ]
+    ]
+  },
+  {
+    "name": "Approve sources",
+    "what": "Pranav checks the source list.",
+    "why": "The team can spot a missing area or directory before extraction.",
+    "input": "The source list and its coverage gaps.",
+    "rules": "Use an existing approval for the same scope. Otherwise ask Pranav.\nIf he requests changes, update the list.",
+    "output": "An approved source list. A source-planning request ends here.",
+    "kind": "HUMAN",
+    "choices": [
+      [
+        "Approved for research",
+        3
+      ],
+      [
+        "Revise sources",
+        1
+      ]
+    ]
+  },
+  {
+    "name": "Build the TAM",
+    "what": "List every plausible business found in the approved sources. TAM means total addressable market.",
+    "why": "Keeping the raw list lets the team trace each lead to its source.",
+    "input": "Approved source rows and the listings they return.",
+    "rules": "For each listing, copy the business details and source ID.\nLeave missing fields blank. Check the template headers and match Source ID to the source workbook.",
+    "output": "tam.xlsx · one row per observation. Two sources may list the same site.",
+    "kind": "RESEARCH",
+    "choices": [
+      [
+        "Raw rows saved",
+        4
+      ]
+    ]
+  },
+  {
+    "name": "Clean TAM",
+    "what": "Remove clear mismatches and combine repeat listings.",
+    "why": "A lead represents one workplace. Two branches can share a name or phone.",
+    "input": "Raw TAM rows plus sites already known to the city.",
+    "rules": "Normalize names and addresses. Flag duplicates with a script.\nMerge confirmed same-site rows and keep both sources.\nFilter clear sales-only or supplier matches for the target. Keep ambiguous shops.",
+    "output": "Example: two listings for one repair bay → one site ID, two source links. Separate addresses stay separate.",
+    "kind": "SCRIPT",
+    "choices": [
+      [
+        "Distinct candidate",
+        5
+      ],
+      [
+        "Duplicate or clear exclusion",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Check pin and phone",
+    "what": "Find the right Maps listing and a phone number for this site.",
+    "why": "A shared pin or a head-office number can point the team to the wrong place.",
+    "input": "Business name, full street address, Maps result and published phone.",
+    "rules": "Match Place ID + name + full address.\nIf that listing is temporarily or permanently closed, stop.\nIf phone is missing, mark Degraded. Else if pin is missing, send to backlog.",
+    "output": "A verified pin and phone, or a saved reason to stop. “Closed now” alone means outside business hours.",
+    "kind": "SCRIPT",
+    "choices": [
+      [
+        "Both verified",
+        6
+      ],
+      [
+        "Closed, missing phone or unresolved pin",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Check site photos",
+    "what": "Open the listing in a browser. Read the category and inspect the photos.",
+    "why": "A showroom may share a brand with a workshop. The team needs evidence of work at this address.",
+    "input": "Matched Maps listing and its site photos.",
+    "rules": "Record listing evidence and visible work separately.\nIf photos are unavailable, unclear, or suggest a mismatch, apply the review rule.",
+    "output": "Example: “repairs” on the listing + a visible repair bench → two evidence notes with the listing link.",
+    "kind": "BROWSER",
+    "choices": [
+      [
+        "Evidence supports fit",
+        7
+      ],
+      [
+        "Inconclusive or apparent mismatch",
+        9
+      ],
+      [
+        "Jaipur second pass · unresolved Yellow",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Score the lead",
+    "what": "Add points for the checks that passed. Give the lead a band and a next action.",
+    "why": "The same evidence should earn the same points on every run.",
+    "input": "Verified pin, phone, website, email, listing fit and photo evidence.",
+    "rules": "Sum verified checks using the DDS or Factory weights below.\nSave the band and apply routing rules. Only Green factories enter enrichment.",
+    "output": "Example: DDS pin 20 + phone 20 + site fit 35 + photos 20 = 95/100 · Green.",
+    "kind": "DECISION",
+    "choices": [
+      [
+        "Green factory",
+        10
+      ],
+      [
+        "Green DDS",
+        11
+      ],
+      [
+        "Needs research follow-up",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Save the outcome",
+    "what": "Record why a site stopped or needs another look.",
+    "why": "The next run can retry the missing check and avoid repeating the same work.",
+    "input": "A duplicate, closure, missing field or unresolved check.",
+    "rules": "Keep the reason and evidence. Retry unresolved pins on a later run.\nRecheck Yellow sites for fresh evidence before promotion.",
+    "output": "Example: phone found, pin unresolved → research backlog · retry the address match.",
+    "kind": "ROUTING",
+    "choices": [
+      [
+        "Retain outcome",
+        11
+      ],
+      [
+        "Recheck on a later run",
+        5
+      ]
+    ]
+  },
+  {
+    "name": "Ask Pranav",
+    "what": "Send the listing and the specific question Pranav can resolve.",
+    "why": "A missing photo or a possible showroom needs a human decision.",
+    "input": "Site details, score, listing, photo notes and open question.",
+    "rules": "Refer failed visual checks or apparent false positives. For Jaipur DDS second passes, retain unresolved Yellows in follow-up and refer only eligible Reds.\nSave Pranav’s finding separately, then rescore affected checks.",
+    "output": "A dated review decision, revised evidence or a pending question.",
+    "kind": "HUMAN",
+    "choices": [
+      [
+        "Resolved, rescore",
+        7
+      ],
+      [
+        "Excluded or still pending",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Find a factory contact",
+    "what": "Look for a named person at the plant and evidence of local hiring.",
+    "why": "A verified person gives the team someone to approach. Hiring carries less weight.",
+    "input": "A Green factory with its site ID, company name and plant address.",
+    "rules": "Search Firecrawl → Clay → other public sources for remaining gaps.\nVerified contact and role: +8. Hiring at this plant: +2.",
+    "output": "Example: 85/90 at qualification + 8 contact points = 93/100. Keep the original Green band.",
+    "kind": "WATERFALL",
+    "choices": [
+      [
+        "Save findings",
+        11
+      ]
+    ]
+  },
+  {
+    "name": "Save city workbook",
+    "what": "Update the local Excel list after every research run.",
+    "why": "The city needs one current row per site and a record of when it first appeared.",
+    "input": "This run’s site results and the previous city workbook.",
+    "rules": "Match on stable site ID. Update existing rows and add new sites.\nKeep first_added_at. Reopen and check IDs and row counts before replacing the file.",
+    "output": "<City>/final-leads.xlsx and the daily additions report. Count new sites by first_added_at in India time.",
+    "kind": "RESEARCH END",
+    "choices": [
+      [
+        "Release authorized",
+        12
+      ],
+      [
+        "Next research run",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "Publish approved leads",
+    "what": "Write approved sites to Supabase after the workbook is saved.",
+    "why": "The team can check each published site against the local record.",
+    "input": "Approved site IDs and the verified city workbook.",
+    "rules": "Run the production validator. Require a matching score of 60 or more and a branch-verified Maps pin on every approved row. Stop the whole release on failure.\nPublish the approved set and verify the live hub.",
+    "output": "A checked release with site IDs and results. Without release approval, finish at the workbook.",
+    "kind": "AUTHORIZED END",
+    "choices": []
+  }
+];
+const ddsCategories = ['Machine shops and CNC','Electronics and PCB repair shops','Metal fabrication shops','Auto garages','Mobile and laptop repair shops','Tailoring shops','Cafés and restaurants','Salons','Wet labs','Hospitals'];
+const stringField={type:'string',minLength:1};
+const nullableText={type:['string','null'],minLength:1};
+const confidenceField={type:'number',minimum:0,maximum:1};
+const listOf=text=>({type:'array',items:text});
+const enumOf=(...values)=>({enum:values});
+function record(properties){
+ return {type:'object',properties,required:Object.keys(properties),additionalProperties:false};
+}
+const intakeSchema=record({
+ type:enumOf('DDS','Factory',null),
+ location:nullableText,
+ dds_categories:{...listOf(enumOf(...ddsCategories)),uniqueItems:true},
+ min_confidence:{const:0.80},
+ confidence:record({type:confidenceField,location:confidenceField,dds_categories:{anyOf:[confidenceField,{type:'null'}]}})
+});
+intakeSchema.if={properties:{type:{const:'Factory'}}};
+intakeSchema.then={properties:{dds_categories:{maxItems:0},confidence:{properties:{dds_categories:{type:'null'}}}}};
+function askFor(scope){
+ const unclear=(field,missing)=>missing || (scope.confidence[field]??0)<scope.min_confidence;
+ const questions=[];
+ if(unclear('location',!scope.location)) questions.push('Which city should I research?');
+ if(unclear('type',!scope.type)) questions.push('Is this a DDS or Factory run?');
+ else if(scope.type==='DDS' && unclear('dds_categories',!scope.dds_categories.length))
+  questions.push('Which DDS categories should I cover? Choose one or more, or say all ten.');
+ return questions;
+}
+const confirmed={type:'DDS',location:'Jaipur',dds_categories:['Auto garages'],min_confidence:0.80,confidence:{type:1,location:1,dds_categories:1}};
+const unclearType={type:null,location:'Jaipur',dds_categories:[],min_confidence:0.80,confidence:{type:0.30,location:1,dds_categories:null}};
+const unclearCategory={...confirmed,dds_categories:[],confidence:{type:1,location:1,dds_categories:0}};
+const factory={type:'Factory',location:'Jaipur',dds_categories:[],min_confidence:0.80,confidence:{type:1,location:1,dds_categories:null}};
+const unclearCity={...factory,location:null,confidence:{...factory.confidence,location:0}};
+const points={type:'integer',minimum:0};
+const templates=[
+ [intakeSchema,confirmed],
+ [record({source_id:stringField,method:stringField,query:nullableText,url:nullableText}),{source_id:'SRC-01',method:'Google Search',query:'auto garages in Jaipur',url:null}],
+ [record({scope:stringField,decision:enumOf('approved','revise','pending')}),{scope:'Jaipur / DDS / Auto garages',decision:'approved'}],
+ [record({source_id:stringField,business_name:stringField,address_as_sourced:nullableText,run_id:stringField,observed_at:{type:'string',format:'date-time'}}),{source_id:'SRC-01',business_name:'Example Garage',address_as_sourced:'Example Road, Jaipur',run_id:'v3.1',observed_at:'2026-12-18T10:00:00+05:30'}],
+ [record({site_id:stringField,source_ids:listOf(stringField),decision:enumOf('keep','merge','exclude','unresolved')}),{site_id:'SITE-01',source_ids:['SRC-01','SRC-02'],decision:'merge'}],
+ [record({site_id:stringField,pin_verified:{type:'boolean'},phone_verified:{type:'boolean'},listing_status:enumOf('operational','temporarily_closed','permanently_closed','unknown')}),{site_id:'SITE-01',pin_verified:true,phone_verified:true,listing_status:'operational'}],
+ [record({site_id:stringField,listing_observation:nullableText,photo_observation:nullableText}),{site_id:'SITE-01',listing_observation:'Lists vehicle repairs at this address.',photo_observation:'Vehicle on a lift with a wheel removed.'}],
+ [record({site_id:stringField,type:enumOf('DDS','Factory'),qualification_score:points,qualification_max:enumOf(90,100),band:enumOf('Green','Yellow','Red')}),{site_id:'SITE-01',type:'DDS',qualification_score:95,qualification_max:100,band:'Green'}],
+ [record({site_id:stringField,route:stringField,reason:stringField,next_action:stringField}),{site_id:'SITE-02',route:'research_backlog',reason:'Phone verified. Exact pin unresolved.',next_action:'Retry address match on a later run.'}],
+ [record({site_id:stringField,question:stringField,reviewer:stringField,finding:nullableText}),{site_id:'SITE-03',question:'Does this address have a repair bay?',reviewer:'Pranav',finding:null}],
+ [record({site_id:stringField,qualification_score:points,contact_points:enumOf(0,8),hiring_points:enumOf(0,2),total:points}),{site_id:'FACTORY-01',qualification_score:85,contact_points:8,hiring_points:0,total:93}],
+ [record({city:stringField,workbook:stringField,site_id:stringField,first_added_at:{type:'string',format:'date-time'},run_id:stringField,observed_at:{type:'string',format:'date-time'}}),{city:'Jaipur',workbook:'Jaipur/final-leads.xlsx',site_id:'SITE-01',first_added_at:'2026-12-17T11:00:00+05:30',run_id:'v3.1',observed_at:'2026-12-18T10:00:00+05:30'}],
+ [record({city:stringField,approved_site_ids:listOf(stringField),workbook_verified:{type:'boolean'}}),{city:'Jaipur',approved_site_ids:['SITE-01'],workbook_verified:true}]
+];
+function addJson(panel,label,value){
+ const details=document.createElement('details');
+ const summary=document.createElement('summary');summary.textContent=label;
+ const pre=document.createElement('pre');pre.textContent=JSON.stringify(value,null,2);
+ details.append(summary,pre);panel.append(details);
+}
+const savedFiles = [
+  {
+    "path": "<City>/<dated-run>/sources.xlsx",
+    "sheet": "Sources",
+    "headers": [
+      "Source ID",
+      "Source name",
+      "Search query",
+      "Source URL"
+    ]
+  },
+  {
+    "path": "<City>/<dated-run>/tam.xlsx",
+    "sheet": "TAM",
+    "headers": [
+      "Source ID",
+      "Listing URL",
+      "Business name",
+      "Address",
+      "Description",
+      "Google Maps link",
+      "Phone",
+      "Email",
+      "Website"
+    ]
+  },
+  {
+    "path": "<City>/final-leads.xlsx",
+    "sheet": "Leads",
+    "headers": [
+      "Timestamp",
+      "Run ID",
+      "Business name",
+      "Lead category",
+      "Google pin",
+      "Phone",
+      "Email",
+      "Website",
+      "Named contacts",
+      "Pin score",
+      "Phone score",
+      "Website score",
+      "Email score",
+      "Site fit score",
+      "Photo score",
+      "Named contact score",
+      "Plant hiring score",
+      "Total score",
+      "Band"
+    ]
+  }
+];
+const sheetSteps = [
+  [
+    "Set up the run",
+    "Create the local city run folder. Load the existing team workbook for this city.",
+    []
+  ],
+  [
+    "Save sources locally",
+    "Copy the source template. Give each source a unique ID and a query or URL.",
+    [
+      0
+    ]
+  ],
+  [
+    "Validate sources",
+    "Check the single sheet, header order, unique source IDs and usable source references before extraction.",
+    [
+      0
+    ]
+  ],
+  [
+    "Save raw listings",
+    "Copy fields as listed. Leave optional details blank. Each TAM row needs a business name and a valid Source ID.",
+    [
+      1
+    ]
+  ],
+  [
+    "Validate TAM, then clean",
+    "Recheck the source list and TAM before deduplication. Keep both original observations when sources describe the same site.",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "Fill verified fields",
+    "Carry the confirmed Google pin and phone into the team record. Keep listing evidence in the dated run records.",
+    [
+      2
+    ]
+  ],
+  [
+    "Keep evidence in the run",
+    "Save listing and photo observations for review. The team workbook receives the corresponding component scores.",
+    [
+      2
+    ]
+  ],
+  [
+    "Calculate the band",
+    "Apply six fixed checks. Validate individual scores, totals and the qualification band before merging.",
+    [
+      2
+    ]
+  ],
+  [
+    "Preserve the reason",
+    "Keep the disposition and next action in the run record. Pre-scoring dispositions have blank scores and band.",
+    [
+      2
+    ]
+  ],
+  [
+    "Record manual findings",
+    "Keep the decision in the dated run. Refresh the existing site row if verified evidence changes its score.",
+    [
+      2
+    ]
+  ],
+  [
+    "Enrich Green factories",
+    "Only Green factories can receive named contacts and enrichment points. DDS enrichment cells stay blank.",
+    [
+      2
+    ]
+  ],
+  [
+    "Extend the city list",
+    "Use the validated merge under a city lock. Append new site IDs, refresh matches, retain earlier leads and preserve Timestamp. Reopen the file and verify every row.",
+    [
+      2
+    ]
+  ],
+  [
+    "Check before release",
+    "Validate the saved workbook and match approved IDs against run evidence before writing to Supabase.",
+    [
+      2
+    ]
+  ]
+];
+function fileHeaders(index) {
+ const file=savedFiles[index];
+ const details=document.createElement('details');
+ const summary=document.createElement('summary');
+ summary.textContent=file.path.split('/').pop()+(file.sheet?' / '+file.sheet:'')+' · '+file.headers.length+' columns';
+ const path=document.createElement('small');path.textContent=file.path;
+ const cols=document.createElement('ol');cols.className='header-list';
+ file.headers.forEach(name=>{const li=document.createElement('li');li.textContent=name;cols.append(li)});
+ details.append(summary,path,cols);
+ return details;
+}
+function showSheetStep(parent,id){
+ const [label,note,files]=sheetSteps[id];
+ const box=document.createElement('div');box.className='sheet-change';
+ const heading=document.createElement('small');heading.textContent='FIXED EXCEL TEMPLATE';
+ const title=document.createElement('strong');title.textContent=label;
+ const description=document.createElement('p');description.textContent=note;
+ box.append(heading,title,description,...files.map(fileHeaders));parent.append(box);
+}
+
+
+function addContract(panel,id){
+ const [schema,example]=templates[id];
+ if(id===0){
+  const note=document.createElement('p');
+  note.textContent='Proposed intake rule: stop if a required field is missing or its confidence is below 0.80. Ask about that field and check the reply again. At 0.80 or above, a present field passes. DDS needs at least one category. Factory skips that question.';
+  panel.append(note);
+  const label=document.createElement('label');label.textContent='Try a request ';
+  const select=document.createElement('select');
+  const scenarios=[['“Find leads in Jaipur”',unclearType],['“DDS in Jaipur”',unclearCategory],['“Find factories”',unclearCity],['“DDS auto garages in Jaipur”',confirmed],['“Factories in Jaipur”',factory]];
+  const pre=document.createElement('pre'),result=document.createElement('p');
+  result.setAttribute('aria-live','polite');
+  scenarios.forEach(([name],index)=>select.add(new Option(name,index)));
+  function update(){const scope=scenarios[select.selectedIndex][1];pre.textContent=JSON.stringify(scope,null,2);const questions=askFor(scope);result.textContent=questions.length?'Ask before research: '+questions.join(' '):'Ready to plan sources.';}
+  select.onchange=update;label.append(select);panel.append(label,result,pre);update();
+ }else addJson(panel,'Example JSON output',example);
+ addJson(panel,'View JSON Schema',schema);
+}
+
+const weights=[['Exact Google pin',20,15],['Official website',3,3],['Site phone',20,15],['Published email',2,2],['Maps listing confirms site fit',35,35],['Maps photos support activity',20,20]];
+const el=id=>document.getElementById(id);
+el('weights').innerHTML=weights.map(([label,...values])=>'<tr><td>'+label+'</td>'+values.map(n=>'<td>'+n+'<i class="bar" style="--n:'+n+'"></i></td>').join('')+'</tr>').join('');
+const positions=[[440,48],[440,132],[440,216],[440,300],[440,384],[440,480],[440,580],[440,734],[164,890],[704,648],[704,920],[440,1060],[440,1260]];
+// Coordinates are in diagram units. Each exception uses its own lane and entry port.
+const branches={
+ '2-1':['M520 216 H556 V132 H522',true,'revise',564,177],
+ '4-8':['M360 384 H100 V866',false,'duplicate / exclude',114,376],
+ '5-8':['M360 480 H128 V866',false,'closed / missing field',142,472],
+ '6-8':['M360 580 H156 V866',false,'Jaipur follow-up',170,572],
+ '6-9':['M520 580 H704 V624',false,'unclear or mismatch',546,572],
+ '7-8':['M360 734 H184 V866',false,'follow up',200,726],
+ '7-10':['M520 734 H704 V896',false,'Green factory',548,726],
+ '7-11':['M440 757 V1036',false,'Green DDS',451,844],
+ '8-11':['M164 913 V1060 H358',false,'save outcome',180,1051],
+ '8-5':['M84 890 H52 V534 H390 V504',true,'retry pin',60,524],
+ '9-7':['M624 648 H488 V710',true,'rescore',508,640],
+ '9-8':['M704 671 V690 H212 V866',false,'pending / excluded',231,682],
+ '10-11':['M704 943 V1060 H522',false,'save findings',566,1051],
+ '11-0':['M520 1071 H836 V48 H522',true,'rerun',785,40],
+ '11-12':['M440 1083 V1236',false,'approved rows',451,1150]
+};
+const tracks=[];
+const svg=document.getElementById('wires');
+function svgPart(tag,attrs,parent){
+ const item=document.createElementNS(svg.namespaceURI,tag);
+ for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);
+ parent.append(item);return item;
+}
+steps.forEach((step,from)=>step.choices.forEach(([condition,to])=>{
+ const [x,y]=positions[from];
+ const [d,back,label,lx,ly]=branches[from+'-'+to] || ['M'+x+' '+(y+23)+' V'+(positions[to][1]-24),false,''];
+ const group=svgPart('g',{class:'track'+(back?' return':'')},svg);
+ svgPart('title',{},group).textContent=step.name+' → '+condition+' → '+steps[to].name;
+ svgPart('path',{class:'halo',d},group);
+ svgPart('path',{class:'line',d,'marker-end':'url(#route-tip)'},group);
+ if(label)svgPart('text',{x:lx,y:ly},group).textContent=label;
+ tracks.push({group,from});
+}));
+const gates=[
+ [174,'Sources validator', 'After saving sources.xlsx and before extraction'],
+ [342,'Raw TAM validator','After scraping and before cleaning'],
+ [430,'Cleaned TAM validator','After cleaning and before Maps lookup'],
+ [1105,'Final workbook validator','Check the saved city workbook after the batch and merge checks'],
+ [1190,'Production gate · ≥60 + verified pin','Immediately before writing the exact approved manifest']
+];
+for(const [y,label,detail] of gates){
+ const gate=svgPart('g',{},svg);
+ svgPart('title',{},gate).textContent=detail;
+ svgPart('path',{class:'gate-mark',d:'M440 '+(y-7)+' l7 7 -7 7 -7 -7 Z'},gate);
+ svgPart('text',{class:'gate-label',x:451,y:y+4},gate).textContent=label;
+}
+const nodes=[];
+const flow=el('flow');
+let active=null;
+let pinned=null;
+function inspect(id){
+ active=id;
+ tracks.forEach(({group,from})=>{group.classList.toggle("muted",id!==null && from!==id);group.classList.toggle("selected",id===from)});
+ nodes.forEach(({box,button,panel},i)=>{
+  box.classList.toggle('open',i===id);
+  panel.hidden=i!==id;
+  button.setAttribute('aria-expanded',String(i===id));
+ });
+
+}
+function navigate(id){
+ pinned=id;nodes[id].button.focus({preventScroll:true});inspect(id);
+ nodes[id].button.scrollIntoView({block:'center',behavior:'instant'});
+}
+steps.forEach(({name,kind,what,why,input,rules,output,choices},id)=>{
+ const [x,y]=positions[id];
+ const box=document.createElement('div');
+ box.className='station'+(kind==='HUMAN'?' person':'');
+ box.style.left=(x/880*100)+'%';box.style.top=(y/1330*100)+'%';box.style.height=(46/1330*100)+'%';
+ if(y>850)box.classList.add('near-end');
+ if(x!==440)box.classList.add(x<440?'left':'right');
+ const button=document.createElement('button');
+ button.className='stop';
+ const label=document.createElement('small');label.textContent=kind;
+ const title=document.createElement('strong');title.textContent=name;
+ button.append(label,title);
+ const panel=document.createElement('div');panel.className='tipbox';panel.id='info-'+id;panel.hidden=true;
+ button.setAttribute('aria-controls',panel.id);
+ showSheetStep(panel,id);
+ const detailRows=[['What',what],['Why',why],['Input',input],['Rules · plain-language script',rules],['Output',output]];
+ for(const [caption,value] of detailRows){
+  const heading=document.createElement('small');
+  heading.textContent=caption;
+  const content=document.createElement(caption.startsWith('Rules')?'pre':'p');
+  content.textContent=value;
+  panel.append(heading,content);
+ }
+ addContract(panel,id);
+ if(choices.length){
+  const routes=document.createElement('div');routes.className='routes';
+  choices.forEach(([condition,target])=>{
+   const link=document.createElement('button');link.textContent=condition+' → '+steps[target].name;
+   link.onclick=()=>navigate(target);routes.append(link);
+  });panel.append(routes);
+ }
+ box.append(button,panel);flow.append(box);nodes.push({box,button,panel});
+ box.onpointerenter=e=>{if(e.pointerType==='mouse')inspect(id)};
+ box.onpointerleave=e=>{if(e.pointerType==='mouse'&&!box.contains(document.activeElement))inspect(pinned)};
+ box.onfocusin=()=>inspect(id);
+ box.onfocusout=e=>{if(!box.contains(e.relatedTarget)&&pinned!==id)inspect(pinned)};
+ button.onclick=()=>{pinned=pinned===id?null:id;inspect(pinned)};
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.station')){pinned=null;inspect(null)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active!==null){nodes[active].button.focus();pinned=null;inspect(null)}});
+inspect(null);
+</script></body></html>
