@@ -1,0 +1,3 @@
+# Publish only the walkthrough entry point. It reads the versioned HTML at build time.
+exclude: ["*"]
+include: ["index.html"]
