@@ -377,6 +377,8 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 @media(max-width:600px){#flow .stop strong{font-size:11px}}
 
 .sheet-grid{margin:18px 0 24px}.sheet-grid figcaption{display:flex;align-items:baseline;gap:12px;margin:0;padding:0 0 6px}.sheet-grid figcaption b{color:#e4e9e6;font:500 14px ui-monospace,monospace}.sheet-grid figcaption span{font-size:11px;color:#9ba49e}.sheet-grid>div{overflow-x:auto;border:1px solid #363d38}.sheet-grid table{border-collapse:collapse;width:max-content;min-width:100%;margin:0}.sheet-grid td,.sheet-grid th{padding:7px 10px;border:0;border-right:1px solid #343b36;white-space:nowrap;text-align:left;font:12px Geist,sans-serif;background:#151916;color:#e1e5e2}.sheet-grid thead th,.sheet-grid thead td,.sheet-grid tbody th{background:#202622;color:#adb8b0;text-align:center;font:10px ui-monospace,monospace;padding:3px 8px}.sheet-grid thead{border-bottom:1px solid #39423c}.sheet-grid tr>:last-child{border-right:0}.gate-label{fill:#b8dac4!important;font:bold 11px ui-monospace,monospace!important}.gate-mark{fill:#18271c;stroke:#a4ceaf;stroke-width:1.5}.checks{padding:0;list-style:none}.checks li{padding:10px 0;border-bottom:1px solid #353535}.checks code{display:block;color:#b8dac4}
+
+.score-heading,.score-result,#band-key{display:flex;align-items:center;justify-content:space-between;gap:10px}.score-heading button{font-size:12px}.scoreboard{margin:10px 0;padding:16px;border:1px solid #393e3a;background:#141715}.scoreboard figcaption{margin:0 0 12px}.weight-row{display:grid;grid-template-columns:18px minmax(110px,1fr) 2fr 3em;align-items:center;gap:8px;border-top:1px solid #303330;min-height:36px;cursor:pointer}.weight-row input{accent-color:#a1c7ad}.weight-row>b{height:6px;background:#292c29}.weight-row i{display:block;height:100%;background:#666}.weight-row:has(input:checked) i{background:#cbdfd1}.weight-row output{font:12px ui-monospace,monospace;text-align:right}.score-result{margin-top:16px}.score-result strong{font:24px ui-monospace,monospace}.band-green{color:#98cba3}.band-yellow{color:#e1b979}.band-red{color:#e69a94}.band-track{position:relative;display:grid;height:10px;margin:14px 0 8px}.band-track i:nth-child(1){background:#9b524e}.band-track i:nth-child(2){background:#b08a48}.band-track i:nth-child(3){background:#63906e}#score-marker{position:absolute;top:-4px;height:18px;border-left:2px solid white;transform:translateX(-1px)}#band-key{justify-content:flex-start;gap:16px;flex-wrap:wrap;font-size:12px}#band-key b{font:12px ui-monospace,monospace}#band-key span:before{content:'■';margin-right:4px;color:#bd746f}#band-key span:nth-child(2):before{color:#d1ad6c}#band-key span:nth-child(3):before{color:#84b390}@media(max-width:520px){.scoreboard{padding:10px}#band-key{gap:8px}.score-heading h2{font-size:20px}.weight-row{grid-template-columns:16px 1.25fr 1fr 28px;font-size:12px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -387,21 +389,24 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
   </defs>
 </svg><header><b>SPEC OPS</b><span>GTM / v3.1</span></header><main><section><h1>How a lead reaches the city workbook</h1><p>Follow a worksite from discovery to the city workbook. Hover, focus or tap a step to see its evidence, Excel fields and next decisions.</p><nav><a href="#graph">Run graph</a><a href="#validators">Validators</a><a href="#schema">Excel sheets</a><a href="#scores">Scoring</a><a href="#waterfall">Enrichment</a><a href="#versions">Changelog</a></nav>
 <figure id="graph"><div class="graph-head"><span>RUN GRAPH</span><span>↓ &nbsp; v3.1</span></div><div class="graph-scroll"><div id="flow"><svg id="wires" viewBox="0 0 880 1330" aria-hidden="true"><defs><marker id="route-tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#ddd"/></marker></defs></svg></div></div><figcaption>Each step shows its Excel handoff. The illustrative JSON describes agent state separately. The intake examples use a proposed confidence gate. Solid arrows move work forward. Dashed arrows return for another check. Hover or focus a step to highlight its outgoing paths. On a small screen, swipe the canvas sideways.</figcaption></figure></section>
-<section id="validators"><h2>When each check runs</h2><p>Each diamond on the graph is a checkpoint. A failure stops the handoff. The agent reads the error, fixes the reported evidence or file, and reruns that check.</p><ol class="checks">
-<li><strong>Source list saved</strong> · Check headers, unique source IDs and usable source references before scraping.<code>workbooks.py sources "$RUN"</code></li>
-<li><strong>Raw TAM saved</strong> · Check headers, business names and links to valid source IDs before cleaning.<code>workbooks.py tam "$RUN"</code></li>
-<li><strong>Cleaned TAM saved</strong> · Run the same TAM checks on cleaned-tam.xlsx before enrichment.<code>workbooks.py cleaned-tam "$RUN"</code></li>
-<li><strong>City workbook updated</strong> · Validate this run’s batch, merge by stable site ID, then validate the saved city workbook on every run.<code>workbooks.py final "$BATCH" → workbooks.py merge "$RUN" --batch "$BATCH" → workbooks.py final "$CITY/final-leads.xlsx"</code></li>
-<li><strong>Approved rows ready for production</strong> · Every outgoing score must match the saved Total score and be at least 60. The listing and checked directions must point to the same branch Place ID. One failure blocks the entire release. A passing receipt identifies the checked manifest.<code>production.py "$CITY/final-leads.xlsx" "$MANIFEST"</code></li></ol></section>
+<section id="validators"><h2>Validation checkpoints</h2><p>Stop on failure. Fix the reported field and rerun the check.</p><ol class="checks">
+<li><strong>Source list saved</strong><code>workbooks.py sources "$RUN"</code></li>
+<li><strong>Raw TAM saved</strong><code>workbooks.py tam "$RUN"</code></li>
+<li><strong>Cleaned TAM saved</strong><code>workbooks.py cleaned-tam "$RUN"</code></li>
+<li><strong>City workbook updated</strong><code>workbooks.py final "$BATCH" → workbooks.py merge "$RUN" --batch "$BATCH" → workbooks.py final "$CITY/final-leads.xlsx"</code></li>
+<li><strong>Approved release · score ≥60 and verified branch pin</strong><code>production.py "$CITY/final-leads.xlsx" "$MANIFEST"</code></li></ol></section>
 <section id="schema"><h2>Excel sheets</h2><p>Sources and TAM stay in the run folder. The final list stays in the city folder.</p><figure class="sheet-grid"><figcaption><b>sources.xlsx</b><span>Sources · 4 columns</span></figcaption><div tabindex="0" role="region" aria-label="sources.xlsx columns"><table aria-label="sources.xlsx template"><thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Source ID</td><td>Source name</td><td>Search query</td><td>Source URL</td></tr></tbody></table></div></figure><figure class="sheet-grid"><figcaption><b>tam.xlsx</b><span>TAM · 9 columns</span></figcaption><div tabindex="0" role="region" aria-label="tam.xlsx columns"><table aria-label="tam.xlsx template"><thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th></tr></thead><tbody><tr><th scope="row">1</th><td>Source ID</td><td>Listing URL</td><td>Business name</td><td>Address</td><td>Description</td><td>Google Maps link</td><td>Phone</td><td>Email</td><td>Website</td></tr></tbody></table></div></figure><figure class="sheet-grid"><figcaption><b>final-leads.xlsx</b><span>Leads · 19 columns</span></figcaption><div tabindex="0" role="region" aria-label="final-leads.xlsx columns"><table aria-label="final-leads.xlsx template"><thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th><th scope="col">K</th><th scope="col">L</th><th scope="col">M</th><th scope="col">N</th><th scope="col">O</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">S</th></tr></thead><tbody><tr><th scope="row">1</th><td>Timestamp</td><td>Run ID</td><td>Business name</td><td>Lead category</td><td>Google pin</td><td>Phone</td><td>Email</td><td>Website</td><td>Named contacts</td><td>Pin score</td><td>Phone score</td><td>Website score</td><td>Email score</td><td>Site fit score</td><td>Photo score</td><td>Named contact score</td><td>Plant hiring score</td><td>Total score</td><td>Band</td></tr></tbody></table></div></figure><p>Cleaned TAM uses the same columns as <code>tam.xlsx</code>.</p></section>
-<section id="scores"><h2>Four verified checks unlock Green</h2><p>Each verified check earns its full weight. Save its evidence, date and branch match. An optional website or email can add up to five points.</p><table class="matrix"><thead><tr><th>Evidence</th><th>DDS</th><th>Factory</th></tr></thead><tbody id="weights"></tbody></table><table class="matrix"><thead><tr><th>Qualification band</th><th>DDS / 100</th><th>Factory / 90</th></tr></thead><tbody><tr><td class="g">■ Green</td><td>95–100</td><td>85–90</td></tr><tr><td class="y">△ Yellow</td><td>75–94</td><td>65–84</td></tr><tr><td class="r">× Red</td><td>0–74</td><td>0–64</td></tr></tbody></table><p>The band records evidence. The routing decision determines the next action. Save pre-scoring exclusions without a score.</p></section>
-<section id="waterfall"><h2>Green factories enter the enrichment waterfall</h2><figure><div class="chain"><span>Firecrawl</span><b>→</b><span>Clay</span><b>→</b><span>Other public sources</span></div><figcaption>Carry verified fields forward. Query the next source only for remaining gaps, then save each lookup and its result.</figcaption></figure><table class="matrix"><tr><th>Factory evidence</th><th>Reserved points</th></tr><tr><td>Named person with verified current role and factory affiliation</td><td>+8</td></tr><tr><td>Hiring verified at this plant</td><td>+2</td></tr></table><p>A Green factory at 85/90 with both findings ends at 95/100. Keep both scores. DDS skips this step.</p></section>
+<section id="scores"><div class="score-heading"><h2>Qualification score</h2><div role="group" aria-label="Lead type"><button data-kind="0" aria-pressed="true">DDS</button><button data-kind="1" aria-pressed="false">Factory</button></div></div>
+<figure class="scoreboard"><figcaption>Select verified checks to see the score and band.</figcaption>
+<div id="score-checks"></div><div class="score-result" aria-live="polite"><strong id="points"></strong><span id="band-name"></span></div>
+<div class="band-track" aria-hidden="true"><i></i><i></i><i></i><b id="score-marker"></b></div><div id="band-key"></div></figure></section>
+<section id="waterfall"><h2>Green factory enrichment</h2><figure><div class="chain"><span>Firecrawl</span><b>→</b><span>Clay</span><b>→</b><span>Other public sources</span></div><figcaption>Verified plant contact <b>+8</b> · Hiring at this plant <b>+2</b>. Only research remaining gaps.</figcaption></figure></section>
 <section id="versions"><h2>How the workflow changed</h2><div class="history">
-<article><small>v1 · ORIGINAL WORKBOOK</small><h3>TAM → Sources → Businesses → People</h3><p>The original four-step model organized market scope, source evidence, business records and people. The legacy workbook playbook links the three output tables with stable IDs.</p></article>
-<article><small>v2 · BRANCH QUALIFICATION</small><h3>Discover broadly → score each branch → enrich → verify</h3><p>A separate staging pool kept thin evidence for another pass. Four scoring components covered category fit (30), infrastructure (25), skilled work (30) and specialization (15). High began at 75, Medium at 40. Missing evidence could leave a branch unverified.</p></article>
-<article><small>v3 · BETA</small><h3>Approve sources → verify the branch → trial a rubric → review</h3><p>Each run documented its own weights and bands. Independent review checked borderline calls. Unverified, Yellow and Red cases went to Pranav before release. The trial made comparisons across runs difficult.</p></article>
-<article><small>v3.1 · CURRENT</small><h3>Verify six checks → route by evidence → save city state</h3><p>Fixed DDS and Factory bands make reruns comparable. A phone or pin gap now has its own route. Browser and photo evidence govern review. Green factories alone enter the waterfall. Versioned snapshots preserve history while the city workbook carries current state.</p></article></div></section>
-<section class="refs"><small>VERSION SOURCES</small><p>v1 follows the original four-step brief and legacy workbook playbook. v2 follows the installed skill and its qualification reference. v3 describes the pre-v3.1 beta instructions retained in the project discussion.</p><a href="history/legacy-workbook.md">Legacy playbook</a> · <a href="history/v2.md">v2 skill</a> · <a href="history/v2-qualification.md">v2 qualification</a> · <a href="history/v3-beta.md">v3 beta excerpts</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/.agents/skills/gtm-v3/SKILL.md">v3.1 skill</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/online-scoring.md">Rubric</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/routing.md">Routing rules</a></section></main>
+<article><small>v1 · ORIGINAL WORKBOOK</small><h3>TAM → Sources → Businesses → People</h3><p>Three linked workbook tables.</p></article>
+<article><small>v2 · BRANCH QUALIFICATION</small><h3>Discover broadly → score each branch → enrich → verify</h3><p>High ≥75. Medium ≥40. Thin evidence stays in staging.</p></article>
+<article><small>v3 · BETA</small><h3>Approve sources → verify the branch → trial a rubric → review</h3><p>Each run set its own weights and bands.</p></article>
+<article><small>v3.1 · CURRENT</small><h3>Verify six checks → route by evidence → save city state</h3><p>Fixed bands, photo checks and one cumulative city workbook.</p></article></div></section>
+<section class="refs"><small>VERSION SOURCES</small> <a href="history/legacy-workbook.md">Legacy playbook</a> · <a href="history/v2.md">v2 skill</a> · <a href="history/v2-qualification.md">v2 qualification</a> · <a href="history/v3-beta.md">v3 beta excerpts</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/.agents/skills/gtm-v3/SKILL.md">v3.1 skill</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/online-scoring.md">Rubric</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/routing.md">Routing rules</a></section></main>
 <script>
 const steps = [
   {
@@ -872,9 +877,42 @@ function addContract(panel,id){
  addJson(panel,'View JSON Schema',schema);
 }
 
-const weights=[['Exact Google pin',20,15],['Official website',3,3],['Site phone',20,15],['Published email',2,2],['Maps listing confirms site fit',35,35],['Maps photos support activity',20,20]];
+const weights=[['Exact Google pin',20,15],['Official website',3,3],['Site phone',20,15],['Published email',2,2],['Site fit on Maps',35,35],['Site photo evidence',20,20]];
 const el=id=>document.getElementById(id);
-el('weights').innerHTML=weights.map(([label,...values])=>'<tr><td>'+label+'</td>'+values.map(n=>'<td>'+n+'<i class="bar" style="--n:'+n+'"></i></td>').join('')+'</tr>').join('');
+const verified=[true,false,true,false,true,true];
+let leadKind=0;
+function updateScore(){
+ const maximum=leadKind===0?100:90;
+ const green=maximum-5, yellow=maximum-25;
+ const score=weights.reduce((n,row,i)=>n+(verified[i]?row[leadKind+1]:0),0);
+ const band=score>=green?'Green':score>=yellow?'Yellow':'Red';
+ el('points').textContent=score+' / '+maximum;
+ el('band-name').textContent=band;
+ el('band-name').className='band-'+band.toLowerCase();
+ el('score-marker').style.left=100*score/maximum+'%';
+ document.querySelector('.band-track').style.gridTemplateColumns=yellow+'fr 20fr 5fr';
+ el('band-key').innerHTML='<span>Red <b>0–'+(yellow-1)+'</b></span><span>Yellow <b>'+yellow+'–'+(green-1)+'</b></span><span>Green <b>'+green+'–'+maximum+'</b></span>';
+ document.querySelectorAll('.weight-row').forEach((label,i)=>{
+  const value=weights[i][leadKind+1];
+  label.querySelector('i').style.width=100*value/35+'%';
+  label.querySelector('output').textContent='+'+value;
+ });
+}
+weights.forEach(([name],i)=>{
+ const label=document.createElement('label');label.className='weight-row';
+ label.innerHTML='<input type="checkbox"><span></span><b aria-hidden="true"><i></i></b><output></output>';
+ label.querySelector('span').textContent=name;
+ const input=label.querySelector('input');input.checked=verified[i];
+ input.onchange=()=>{verified[i]=input.checked;updateScore()};
+ el('score-checks').append(label);
+});
+const kindButtons=document.querySelectorAll('#scores [data-kind]');
+kindButtons.forEach(button=>button.onclick=()=>{
+ leadKind=Number(button.dataset.kind);
+ kindButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));updateScore();
+});
+updateScore();
+
 const positions=[[440,48],[440,132],[440,216],[440,300],[440,384],[440,480],[440,580],[440,734],[164,890],[704,648],[704,920],[440,1060],[440,1260]];
 // Coordinates are in diagram units. Each exception uses its own lane and entry port.
 const branches={
