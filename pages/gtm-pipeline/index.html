@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en" data-register="blueprint"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GTM pipeline · SPEC OPS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style data-ve-kit>
+/* visual-explainer kit. The renderer inlines this file at <link rel="stylesheet" data-ve-kit>.
+   Tokens sit in :where(), so a page's own :root rules (topic motif, a named palette) always win.
+   A page picks its register with <html data-register="instrument|blueprint|paper|editorial">; Instrument is the default. */
+
+/* scale, shared by every register */
+:where(:root) {
+  color-scheme: light dark;
+  --t-label: .75rem; --t-small: .875rem; --t-body: 1rem; --t-lead: 1.25rem; --t-h2: 1.625rem; --t-h1: clamp(2.25rem, 5.5vw, 4rem);
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --r-1: 4px; --r-2: 10px;
+  --ease: cubic-bezier(.16,1,.3,1); --fast: 150ms; --med: 300ms; --slow: 500ms;
+}
+
+/* Instrument (default): Geist, near-black and amber; dark first */
+:where(:root) {
+  --bg: #0b0d0c; --surface: #121614; --border: #1f2522; --border-bright: #5e6662;
+  --text: #e6ebe8; --text-dim: #919d97; --accent: #f2a93b; --accent-dim: rgba(242,169,59,.14);
+  --ok: #6fcf97; --warn: #e8c547; --risk: #ef6f5c; --info: #6cb6e0;
+  --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  --font-body: 'Geist', 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-display: var(--font-body); --display-weight: 600;
+  --stage: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root) {
+    --bg: #f4f5f3; --surface: #ffffff; --border: #dfe3e0; --border-bright: #888e8b;
+    --text: #121614; --text-dim: #545e59; --accent: #955700; --accent-dim: rgba(149,87,0,.12);
+    --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890;
+    --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  }
+}
+
+/* Blueprint: IBM Plex, blue-black, a 24px line grid on the stage, r-1 everywhere; dark first */
+:where(:root[data-register="blueprint"]) {
+  --bg: #0d1520; --surface: #132031; --border: #22324a; --border-bright: #596b87;
+  --text: #e3ecf5; --text-dim: #92a6bb; --accent: #ffb547; --accent-dim: rgba(255,181,71,.14);
+  --ok: #6fd3a0; --warn: #e8d36a; --risk: #ff7b6b; --info: #7cc0f0;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-2: 4px;
+  --stage: linear-gradient(color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+@media (prefers-color-scheme: light) {
+  :where(:root[data-register="blueprint"]) {
+    --bg: #f2f6fa; --surface: #ffffff; --border: #d6e0ea; --border-bright: #818f9e;
+    --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --accent-dim: rgba(163,71,0,.12);
+    --ok: #1c7443; --warn: #776300; --risk: #b0341e; --info: #145f99;
+  }
+}
+
+/* Paper: Newsreader headings over Atkinson Hyperlegible, ink blue; light first */
+:where(:root[data-register="paper"]) {
+  --bg: #f7f7f4; --surface: #ffffff; --border: #e3e3dc; --border-bright: #8e8e8a;
+  --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --accent-dim: rgba(44,76,208,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --font-display: 'Newsreader', Georgia, serif; --display-weight: 500;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="paper"]) {
+    --bg: #111316; --surface: #181b1f; --border: #262a30; --border-bright: #62676c;
+    --text: #e8e8e3; --text-dim: #9ba1a9; --accent: #93a6ff; --accent-dim: rgba(147,166,255,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f0806b; --info: #6fb8dc;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* Editorial: Instrument Serif display over Instrument Sans; light first */
+:where(:root[data-register="editorial"]) {
+  --bg: #fbfbf9; --surface: #f1f0ec; --border: #e2e0da; --border-bright: #8c8a85;
+  --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --accent-dim: rgba(204,52,24,.12);
+  --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94;
+  --node-top: var(--surface); --lift: rgb(18 22 20 / .12); --halo: 22%;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif; --display-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root[data-register="editorial"]) {
+    --bg: #0f0f0f; --surface: #1a1a19; --border: #2b2a28; --border-bright: #696763;
+    --text: #f2f0eb; --text-dim: #a4a19b; --accent: #ff6e50; --accent-dim: rgba(255,110,80,.14);
+    --ok: #6cc492; --warn: #e3b94d; --risk: #f57fa2; --info: #7cb8e8;
+    --node-top: color-mix(in srgb, var(--text) 7%, var(--surface)); --lift: rgb(0 0 0 / .45); --halo: 32%;
+  }
+}
+
+/* base */
+html { font-size: 17px; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 400 var(--t-body)/1.6 var(--font-body); text-wrap: pretty; font-kerning: normal; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent-dim); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { max-width: 64rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+section, figure, header { min-width: 0; }
+header { display: grid; gap: var(--s-4); }
+header + figure { margin-top: calc(var(--s-6) - var(--s-8)); }
+/* text-box trims to cap height and baseline, so gaps are measured from the letters, not the line box */
+h1, h2, .kpi .val { text-box: trim-both cap alphabetic; }
+h1 { font-size: var(--t-h1); line-height: 1.05; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.035em; text-wrap: balance; max-width: 16ch; margin-bottom: var(--s-2); }
+h1 .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); line-height: 1.2; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: -.015em; text-wrap: balance; }
+/* section opener: hairline, mono label in columns 1–3, h2 in 4–12, on one baseline */
+.sec-head { display: grid; gap: var(--s-3) var(--s-5); align-items: baseline; border-top: 1px solid var(--border); padding-top: var(--s-5); margin-bottom: var(--s-6); }
+@media (min-width: 52rem) { .sec-head { grid-template-columns: 3fr 9fr; } }
+/* the other opener, a bare label above the h2, gets the same gaps, so the h2 never sits on the figure below */
+section > .ve-label:has(+ h2) { margin-bottom: var(--s-3); }
+section > h2 { margin-bottom: var(--s-6); }
+h3 { font-size: var(--t-body); line-height: 1.3; font-weight: 600; }
+.eyebrow { display: flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ''; width: 1.25rem; height: 2px; background: currentColor; }
+.ve-label { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.caps { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--text); }
+.lead { font-size: var(--t-lead); line-height: 1.5; color: var(--text-dim); max-width: 44ch; }
+.lead b { color: var(--text); font-weight: 600; }
+.meta { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.unit { font-size: .5em; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+code { font: .875em var(--font-mono); font-variant-ligatures: none; }
+/* prose by element, at zero specificity so a page's own rules win: the measure on a section's own text (a card or a table sets
+   its own), code blocks, bare lists, and the gaps between a section's blocks (text to text closer than a block, the line after
+   an h3 closest). The opener keeps its own gaps, so h2 gets none. */
+:where(main, section:not(.sources)) > :where(p, ul, ol) { max-width: 65ch; }
+:where(pre) { font: 500 var(--t-small)/1.55 var(--font-mono); font-variant-ligatures: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); overflow-x: auto; }
+:where(pre) code { font: inherit; }
+:where(main :is(ul, ol):not([class])) { padding-left: 1.25rem; display: grid; gap: var(--s-2); }
+:where(section:not(.sources) > * + :not(h2)) { margin-top: var(--s-5); }
+:where(section:not(.sources) > :is(p, ul, ol) + :is(p, ul, ol)) { margin-top: var(--s-3); }
+:where(section:not(.sources) > h3 + *) { margin-top: var(--s-2); }
+
+/* section nav for 4+ sections: a sticky bar before <main>, aligned to its column; the links alone scroll sideways on a phone, and
+   kit.js marks the section in view */
+.ve-toc { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s-4); padding: 0 max(var(--s-5), (100% - 64rem) / 2 + var(--s-5)); background: var(--bg); border-bottom: 1px solid var(--border); }
+.ve-toc > div { display: flex; flex: 1; gap: var(--s-1); min-width: 0; padding: var(--s-2) 0; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ve-toc > div::-webkit-scrollbar { display: none; }
+.ve-toc a { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); text-decoration: none; padding: var(--s-2); border-radius: var(--r-1); white-space: nowrap; }
+.ve-toc a:hover { color: var(--text); }
+.ve-toc a[aria-current] { color: var(--text); background: var(--accent-dim); }
+.ve-toc .pos { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(body:has(> .ve-toc) main > *, body:has(> .ve-toc) main [id]) { scroll-margin-top: 4rem; }
+/* a.sub links an h3 subsection: the top bar leaves it out (its section is marked instead); data-layout="side" turns the bar into a
+   left column on a wide screen, where subsections show indented */
+.ve-toc a.sub { display: none; }
+@media screen and (min-width: 72rem) {
+  body:has(> .ve-toc[data-layout="side"]) main { margin-left: max(16rem, (100% - 64rem) / 2); max-width: min(64rem, 100% - 16rem); }
+  .ve-toc[data-layout="side"] { position: fixed; inset: 0 auto 0 0; width: 14rem; flex-direction: column; align-items: stretch; gap: var(--s-3); padding: var(--s-8) var(--s-4); border-bottom: 0; overflow-y: auto; }
+  .ve-toc[data-layout="side"] > div { flex: none; flex-direction: column; gap: 0; padding: 0; overflow: visible; mask-image: none; }
+  .ve-toc[data-layout="side"] a { padding: var(--s-1) var(--s-2); white-space: normal; }
+  .ve-toc[data-layout="side"] a.sub { display: block; padding-left: calc(var(--s-2) + 1.2em); }
+  .ve-toc[data-layout="side"] .pos { order: -1; padding: 0 var(--s-2); }
+}
+
+/* figure: the stage is a faint dot grid, so nodes read as objects placed on it */
+.frame { background: var(--stage), var(--bg); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-5); overflow-x: auto; }
+figcaption { font-size: var(--t-body); color: var(--text-dim); margin-top: var(--s-3); max-width: 65ch; }
+.fig-n { font: 600 var(--t-label) var(--font-mono); color: var(--text); margin-right: var(--s-2); }
+
+/* diagram kit (references/diagrams.md) */
+/* min-width keeps 14-unit labels >= 12px as rendered; narrow screens scroll the frame instead. kit/render.mjs sets --ve-min for a viewBox wider than 816. */
+.ve-svg { width: 100%; min-width: var(--ve-min, 700px); height: auto; display: block; font: 500 17px var(--font-body); }
+.ve-n .sh { fill: url(#ve-node); stroke: var(--border-bright); stroke-width: 1.5; filter: drop-shadow(0 6px 14px var(--lift)); transition: stroke var(--fast) var(--ease), opacity var(--med) var(--ease); }
+.ve-n .lid { fill: var(--node-top); }
+.ve-n.is-key .sh { fill: color-mix(in srgb, var(--accent) 11%, var(--surface)); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) var(--halo), transparent)); }
+.ve-n text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 600; }
+.ve-n .sub { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-n .gl { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linejoin: round; }
+.ve-n .ve-kind { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ve-n.is-key .gl { stroke: var(--accent); }
+.ve-e { fill: none; stroke: var(--text-dim); stroke-width: 1.75; marker-end: url(#ve-ah); }
+.ve-e.is-hot { stroke: var(--accent); stroke-width: 2.75; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+.ve-e.is-async { stroke-dasharray: 6 5; }
+.ve-el { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.ve-el.l { text-anchor: end; } .ve-el.r { text-anchor: start; }
+/* a dashed boundary around a group, with a mono tag in its corner */
+.ve-bnd { fill: none; stroke: var(--border-bright); stroke-width: 1; stroke-dasharray: 6 5; }
+.ve-bnd-t { fill: var(--text-dim); font: 600 14px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+/* a plain mono label on a drawing (a note, a count); .key and .risk color it */
+.ve-tag { fill: var(--text-dim); font: 500 14px var(--font-mono); }
+.ve-tag.key { fill: var(--accent); } .ve-tag.risk { fill: var(--risk); }
+/* a slot in a queue or worker pool; .is-on fills it (.on is the stepper's) */
+.ve-slot { fill: var(--surface); stroke: var(--border-bright); stroke-width: 1.25; }
+.ve-slot.is-on { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.75; }
+/* chart axes and ticks, and their labels */
+.ve-axis { fill: none; stroke: var(--border-bright); stroke-width: 1; }
+.ve-axis-t { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; font-variant-numeric: tabular-nums; }
+/* <ve-flow> on a page: its labels stay at 12 px or more, and a small drawing grows no more than 1.3× (kit/flow.mjs sets both) */
+.ve-svg.ve-flow { min-width: var(--min); max-width: var(--max); }
+/* flags on <ve-flow> parts: new, gone (an arrow also gets ✕) */
+.ve-n.is-new .sh { stroke: var(--ok); stroke-dasharray: 6 4; }
+.ve-n.is-gone .sh { stroke: var(--risk); stroke-dasharray: 3 4; opacity: .7; }
+.ve-n.is-gone text { text-decoration: line-through; }
+.ve-e.is-new { stroke: var(--ok); }
+.ve-e.is-gone { stroke: var(--risk); stroke-dasharray: 3 4; }
+/* a walked machine (references/machines.md): a state that can still reach a broken rule, the shortest way there, and the state
+   that breaks it; later rules win, so the breaking state stays red on the path */
+.ve-n.is-may-break .sh { stroke: var(--warn); } .ve-n.is-may-break:not(.is-key) .sh { fill: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* in a stepper the path lights only on its last step, the full picture; elsewhere it is always lit. :where() keeps the
+   condition from adding specificity, so .is-breaks below still wins and the breaking state stays red */
+.ve-n.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) .sh, .ve-e.is-bug-path:not(:where(.ve-steps:not(.is-full) *)) { stroke: var(--accent); }
+.ve-n.is-breaks .sh, .ve-steps .ve-n.is-breaks.now > .sh { stroke: var(--risk); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.ve-x { fill: var(--risk); font: 600 16px var(--font-mono); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; }
+/* <ve-stack>: one bar split in proportion; labels under their segments */
+.ve-stack rect { fill: color-mix(in srgb, var(--text) 9%, var(--surface)); stroke: var(--border-bright); stroke-width: 1.5; }
+.ve-stack rect.hot { fill: var(--accent-dim); stroke: var(--accent); }
+.ve-stack text { fill: var(--text-dim); font: 500 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+
+/* numbered callouts and edge numbers (references/diagrams.md): .now fills the current one; .q keeps an edge number quiet until its step */
+.ve-co circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+.ve-co text { fill: var(--accent); font: 600 14px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.ve-co.now circle { fill: var(--accent); } .ve-co.now text { fill: var(--surface); }
+.ve-co.q circle { stroke: var(--border-bright); } .ve-co.q text { fill: var(--text-dim); }
+.ve-co.q.now circle { fill: var(--accent); stroke: var(--accent); } .ve-co.q.now text { fill: var(--surface); }
+
+/* dimension lines (references/diagrams.md) */
+.ve-dim path { fill: none; stroke-width: 1; } .ve-dim .ext { stroke: var(--border-bright); } .ve-dim .ln { stroke: var(--text-dim); }
+.ve-dim text { fill: var(--text); font: 500 14px var(--font-mono); text-anchor: middle; }
+.ve-dim.is-key .ln { stroke: var(--accent); } .ve-dim.is-key text { fill: var(--accent); }
+
+/* flow dots: they travel under the nodes, so a dot enters a box and leaves from the far side */
+[data-flow] { fill: none; stroke: none; }
+.ve-dots circle { fill: var(--text); }
+.ve-dots .hit { fill: var(--accent); filter: drop-shadow(0 0 4px var(--accent)); }
+.ve-steps:not(.is-full) .ve-dots { display: none; }
+
+/* linked highlighting: same data-ref lights up together */
+/* Dim shapes, never text below 4.5:1: unlit labels drop to --text-dim instead of fading. */
+.ve-ref { text-decoration: underline dotted var(--text-dim) 1px; text-underline-offset: .22em; border-radius: var(--r-1); transition: background var(--fast) var(--ease); }
+.ve-ref.is-lit { background: var(--accent-dim); text-decoration-color: var(--accent); }
+svg [data-ref] { transition: opacity var(--med) var(--ease); }
+svg.has-lit path[data-ref]:not(.is-lit), svg.has-lit g[data-ref]:not(.is-lit) .sh { opacity: .25; }
+svg.has-lit g[data-ref]:not(.is-lit) text, svg.has-lit text[data-ref]:not(.is-lit) { fill: var(--text-dim); }
+.ve-n.is-lit .sh { stroke: var(--accent); }
+.ve-e.is-lit { stroke: var(--accent); }
+.ve-el.is-lit { fill: var(--text); }
+.case.is-lit { border-color: var(--accent); }
+
+/* stepper / scene player */
+/* Future steps: shapes stay as a faint outline; their labels are hidden, not faded to an unreadable gray. */
+.ve-steps [data-s] { transition: opacity var(--slow) var(--ease), stroke-dashoffset var(--slow) var(--ease); }
+.ve-steps [data-s]:not(.on) { opacity: .15; }
+.ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 0; }
+.ve-steps path[pathLength][data-s] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ve-steps path[pathLength][data-s].on { stroke-dashoffset: 0; }
+.ve-steps .ve-n.now > .sh { stroke: var(--accent); }
+/* replay: the edges that fired light until the full picture, and each token runs its path once, after --d; edges and nodes still show the step without tokens */
+.ve-steps:not(.is-full) .ve-e.now { stroke: var(--accent); stroke-width: 2.75; }
+.ve-tok { fill: var(--accent); visibility: hidden; }
+.ve-steps:not(.is-still) .ve-tok.now { visibility: visible; animation: ve-run var(--dur, 900ms) ease-in-out var(--d, 0ms) both; }
+@keyframes ve-run { from { offset-distance: 0%; opacity: 0; } 10%, 75% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+/* a part that comes and goes (a queued job, a busy slot): shown only on the steps its data-s lists, arriving after --d */
+.ve-steps .ve-at { transition: opacity var(--med) var(--ease); }
+.ve-steps .ve-at:not(.now) { opacity: 0; }
+.ve-steps .ve-at.now { transition-delay: var(--d, 0ms); }
+/* a changing value: one text per step at one spot; the latest step's shows, swapped without a crossfade */
+/* zero-specificity parent, so a value inside a node, a dimension, or a stack keeps that part's own fill and font */
+:where(.ve-vals) text { fill: var(--text-dim); } :where(.ve-vals) .sub { font: 500 14px var(--font-mono); }
+.ve-steps .ve-vals text { transition: none; }
+.ve-vals text.on:has(~ text.on) { opacity: 0; }
+.ve-player { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-4); }
+.ve-cap { grid-column: 1 / -1; list-style: none; padding: 0; min-height: 3.2em; }
+.ve-cap li::before { content: attr(data-n); font: 600 var(--t-label) var(--font-mono); color: var(--accent); margin-right: var(--s-3); font-variant-numeric: tabular-nums; }
+.ve-player input { accent-color: var(--accent); min-width: 0; }
+button { font: 500 var(--t-small) var(--font-mono); color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); cursor: pointer; transition: border-color var(--fast) var(--ease); }
+button:hover, button:focus-visible { border-color: var(--accent); }
+
+/* KPI strip: one frame, cells split by hairlines, each number with its picture. Flex, so a wrapped last row stretches instead of leaving an empty gray cell. */
+.kpis { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
+.kpi { flex: 1 1 14rem; background: var(--surface); padding: var(--s-5); display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-3); min-width: 0; }
+.kpi .val { font: 600 2.75rem/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.ve-waffle { align-self: end; width: 11rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-waffle text { fill: var(--text-dim); dominant-baseline: central; }
+.ann { fill: none; stroke: var(--text-dim); stroke-width: 1; }
+.ve-bars { align-self: end; width: 100%; max-width: 16rem; height: auto; font: 500 13px var(--font-mono); overflow: visible; }
+.ve-bars text { fill: var(--text-dim); dominant-baseline: central; }
+.ve-bars rect { fill: var(--border-bright); transform-box: fill-box; transform-origin: left; transition: transform 900ms var(--ease) 150ms; }
+.ve-bars .hot { fill: var(--accent); }
+.ve-bars .hot + text { fill: var(--text); }
+
+/* small multiples: one mini diagram per case; the changed part takes the case's status color */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: var(--s-4); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); padding: var(--s-4); display: grid; gap: var(--s-3); align-content: start; transition: border-color var(--fast) var(--ease); }
+.case[data-st=ok] { --st: var(--ok); } .case[data-st=warn] { --st: var(--warn); } .case[data-st=risk] { --st: var(--risk); }
+.ve-mini { width: 100%; height: auto; font: 600 15px var(--font-body); }
+.ve-mini .ve-n .sh { filter: none; }
+/* a .cases column is never under 14.5rem, so a mini is ≥ 211 px and 14 units render ≥ 12.3 px */
+.ve-mini .ve-n .sub { font-size: 14px; }
+.ve-mini .is-st.ve-e { stroke: var(--st); stroke-width: 2.75; }
+.ve-mini .is-st .sh { stroke: var(--st); stroke-width: 2; }
+.ve-mini .is-st .sub { fill: var(--st); }
+.ve-mini .is-off { stroke-dasharray: 5 4; }
+.ve-mini .ve-e.is-off { opacity: .35; }
+
+/* chips */
+.chip { display: inline-flex; align-items: center; gap: var(--s-2); font: 600 var(--t-label) var(--font-mono); padding: 2px var(--s-2); border: 1px solid currentColor; border-radius: var(--r-1); white-space: nowrap; justify-self: start; }
+.chip::before { content: ''; width: .5rem; height: .5rem; background: currentColor; }
+.chip.ok { color: var(--ok); } .chip.ok::before { border-radius: 50%; }
+.chip.warn { color: var(--warn); } .chip.warn::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.chip.risk { color: var(--risk); }
+
+/* a table: a scroll frame, the header in the label style, row rules only; .num cells are right-aligned numbers */
+.ve-table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-2); }
+.ve-table table { border-collapse: collapse; width: 100%; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.ve-table th, .ve-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.ve-table thead th { background: var(--surface); font: 600 var(--t-label)/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ve-table tbody th { font-weight: 600; }
+.ve-table tbody tr:last-child > * { border-bottom: 0; }
+.ve-table .num { text-align: right; font-family: var(--font-mono); }
+.ve-table td small { display: block; color: var(--text-dim); font-size: var(--t-small); }
+
+details { border-top: 1px solid var(--border); padding-top: var(--s-4); color: var(--text-dim); font-size: var(--t-body); }
+summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bottom: var(--s-2); }
+/* sources stay visible: readers check them without hunting for a toggle */
+.sources { border-top: 1px solid var(--border); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+
+/* entrance: blocks rise in once; bars grow as their block arrives (JS adds .js-motion only when motion is allowed) */
+.js-motion main > * { transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+.js-motion main > :not(.in) { opacity: 0; transform: translateY(1rem); }
+.js-motion main > :not(.in) .ve-bars rect { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .ve-tok { display: none; } }
+
+@media print {
+  /* Print uses the register's light foregrounds on white, every step fully drawn, and no effects. */
+  :where(:root) { --bg: #fff; --surface: #fff; --border: #dfe3e0; --border-bright: #888e8b; --text: #121614; --text-dim: #545e59; --accent: #955700; --ok: #1c7443; --warn: #7a5e00; --risk: #b0341e; --info: #1a6890; --node-top: #fff; }
+  :where(:root[data-register="blueprint"]) { --border: #d6e0ea; --border-bright: #818f9e; --text: #0f1a26; --text-dim: #4d6074; --accent: #a34700; --warn: #776300; --info: #145f99; }
+  :where(:root[data-register="paper"]) { --border: #e3e3dc; --border-bright: #8e8e8a; --text: #17191c; --text-dim: #575c63; --accent: #2c4cd0; --ok: #1d7443; --warn: #836000; --risk: #b3301d; --info: #1b6a94; }
+  :where(:root[data-register="editorial"]) { --border: #e2e0da; --border-bright: #8c8a85; --text: #111111; --text-dim: #5a5853; --accent: #cc3418; --ok: #1d7443; --warn: #836000; --risk: #a01d48; --info: #1b6a94; }
+  .ve-player button, .ve-player input, .ve-dots { display: none; }
+  .ve-toc { display: none; }
+  .frame { overflow: visible; background: #fff; } .ve-svg, .ve-svg.ve-flow { min-width: 0; }
+  .frame, .case, .kpi { break-inside: avoid; } h2 { break-after: avoid; }
+  svg * { filter: none !important; }
+  .js-motion main > * { opacity: 1 !important; transform: none !important; }
+  .js-motion .ve-bars rect { transform: none !important; }
+  .ve-steps [data-s]:not(.on), .ve-steps g[data-s]:not(.on) text, .ve-steps text[data-s]:not(.on) { opacity: 1; }
+  .ve-steps .ve-at:not(.now) { opacity: 0; }
+  .ve-steps path[pathLength][data-s] { stroke-dashoffset: 0; }
+  .ve-tok, .ve-vals text:not(:last-child) { display: none; }
+}
+</style>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d0d0d;color:#fafafa;font:15px/1.55 Geist,"Helvetica Neue",sans-serif}main,header{max-width:992px;margin:auto;padding:0 24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #393939;height:62px}header b{letter-spacing:.14em}header span,small,code,.mono,th{font:12px/1.5 ui-monospace,Menlo,monospace;color:#bbb}main{padding-bottom:70px}h1,h2,h3,p,figure{margin:0}h1{font:500 clamp(34px,5vw,50px)/1.1 "Red Hat Text",Geist,sans-serif;letter-spacing:-.045em}h2{font-size:24px;font-weight:500;letter-spacing:-.025em}h3{font-size:20px;font-weight:500}section{margin-top:40px}section>p,figcaption{color:#bbb;margin:8px 0 16px}nav,.choices,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin:18px 0}a{color:#ddd;text-underline-offset:4px}nav a{margin-right:16px}button{font:inherit;background:#181818;color:#ddd;border:1px solid #515151;padding:7px 12px;cursor:pointer}button:hover,button:focus-visible{border-color:#fafafa}button[aria-pressed=true]{background:#ddd;color:#111}figure{padding:0;background:none;border:0}#map{background:#141414;border:1px solid #373737;overflow-x:auto}svg{width:100%;min-width:660px;display:block}svg text{font:13px Geist,sans-serif;fill:#ddd}svg .kind{font:9px ui-monospace,monospace;letter-spacing:1px;fill:#aaa}.edge{fill:none;stroke:#666;stroke-width:1.3}.node rect{fill:#1e1e1e;stroke:#757575}.node{cursor:pointer}.node[aria-pressed=true] rect,.node:focus rect{fill:#eee;stroke:#eee}.node[aria-pressed=true] text,.node:focus text{fill:#181818}.detail{border:1px solid #444;border-top:0;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.detail p{margin:5px 0 10px}.state{border-left:1px solid #444;padding-left:20px}.controls{margin-top:14px}.controls button:disabled{opacity:.35}.choices{margin-top:12px}.choices button{font-size:13px}.matrix{border-collapse:collapse;width:100%;margin:12px 0}th,td{padding:8px 10px;border-bottom:1px solid #333;text-align:left}.bar{display:inline-block;vertical-align:middle;height:6px;background:#ababab;margin-left:8px;width:calc(var(--n)*2px)}.g{color:#85c598}.y{color:#e1b979}.r{color:#e69a94}.chain{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:14px 0}.chain span{border:1px solid #555;padding:8px 12px}.chain b{align-self:center;color:#999}.history{border-left:1px solid #777;padding-left:18px}.history article{margin-top:20px}.history article p{max-width:80ch;color:#bbb}.refs{border-top:1px solid #333;padding-top:16px}figcaption{font-size:13px}button,a,[role=button]{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:2px}@media(max-width:620px){.detail{grid-template-columns:1fr}.state{border-left:0;border-top:1px solid #444;padding:10px 0 0}.bar{width:calc(var(--n)*.8px)}section{margin-top:28px}th,td{padding:6px}.controls button,.choices button{min-height:44px}}
+
+.graph-head{display:flex;justify-content:space-between;background:#181818;border:1px solid #393939;padding:10px 16px;font:11px ui-monospace,monospace;letter-spacing:.12em;color:#bbb}
+#flow{position:relative;isolation:isolate;height:1490px;background-color:#101010;background-image:radial-gradient(#303030 .8px,transparent .8px);background-size:16px 16px;border:1px solid #393939;border-top:0}
+#wires{position:absolute;inset:0;width:100%;height:100%;min-width:0;pointer-events:none}
+.wire{stroke:#737373;stroke-width:1.4;fill:none;marker-end:url(#tip)}.wire.branch{stroke-dasharray:4 4;stroke:#707070}.wire.out{stroke:#eee;stroke-width:2.4}.wire.dim{opacity:.22}
+.station{position:absolute;width:clamp(105px,25%,210px);transform:translateX(-50%);z-index:1}.station.open{z-index:5}
+.stop{width:100%;min-height:68px;display:grid;align-content:center;gap:3px;text-align:left;padding:9px 12px;color:#eee;background:#1c1c1c;border:1px solid #727272;line-height:1.2}.stop small{font:10px ui-monospace,monospace;letter-spacing:.09em}.stop strong{font-size:clamp(14px,2vw,18px);font-weight:500}.open .stop{border-color:#eee;background:#ededed;color:#181818}.open .stop small{color:#444}.person .stop{border-style:dashed}.person .stop small{color:#e1b979}.person.open .stop small{color:#664b1f}
+.tipbox{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#202020;color:#fafafa;border:1px solid #a4a4a4;padding:14px;width:min(290px,83vw);box-shadow:0 8px 20px #0008}.left .tipbox{left:0;transform:none}.right .tipbox{left:auto;right:0;transform:none}.tipbox p{margin:0 0 10px;line-height:1.45;font-size:14px}.tipbox small{display:block;font-size:10px;letter-spacing:.1em}.tipbox .routes{border-top:1px solid #555;padding-top:6px}.routes button{display:block;background:none;border:0;padding:4px 0;text-align:left;text-decoration:underline;font-size:13px}.lanes{display:flex;justify-content:space-between;padding:10px 12px;color:#aaa;font:9px ui-monospace,monospace;letter-spacing:.07em}
+@media(max-width:600px){#flow{height:1510px}.station{width:28%}.stop{padding:6px;min-height:70px}.tipbox{width:min(238px,75vw)}.routes button{min-height:38px}.stop small{font-size:8px}.graph-head{padding:8px}}
+
+#flow{height:1050px}.station{width:clamp(96px,22%,156px)}.stop{min-height:45px;padding:5px 9px;gap:2px}.stop small{font-size:8px}.stop strong{font-size:13px}.tipbox{width:min(334px,83vw);padding:12px;max-height:65vh;overflow:auto;overscroll-behavior:contain}.tipbox small{font-size:9px;text-transform:uppercase}.tipbox p,.tipbox pre{font-size:12px;line-height:1.45;margin:2px 0 8px}.tipbox pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111;padding:8px;color:#eee}.routes button{font-size:12px}#schema details{border-bottom:1px solid #444;padding:10px 0}#schema summary{cursor:pointer;font-weight:500}#schema p{font-size:14px}#schema code{line-height:1.9;color:#ddd;overflow-wrap:anywhere}body{font-size:14px}h1{font-size:clamp(27px,4vw,39px)}
+@media(max-width:600px){.station{width:28%}.stop{min-height:44px;padding:4px}.stop strong{font-size:12px}.tipbox{width:min(264px,80vw)}}
+.tipbox details{border-top:1px solid #555;padding:6px 0}.tipbox summary,.tipbox label,.tipbox select{font-size:12px}.tipbox summary{cursor:pointer}.tipbox select{max-width:100%;color:#fafafa;background:#222;padding:4px}.tipbox details pre{margin-top:6px}.sheet-change{border-bottom:1px solid #666;margin-bottom:10px;padding-bottom:8px}.sheet-change strong{display:block;margin:3px 0}.header-list{font:12px/1.65 ui-monospace,monospace;padding-left:3em;margin:5px 0}.sheet-change small,#schema-files small{overflow-wrap:anywhere;display:block}.sheet-change summary{overflow-wrap:anywhere}
+#flow{height:auto;display:grid;padding:0 16px;gap:0;background:#111}
+
+.graph-scroll{overflow-x:auto;border:1px solid #393939}
+#flow{display:block;position:relative;padding:0;border:0;width:100%;min-width:680px;height:auto;aspect-ratio:880/1330;background-color:#111;background-image:radial-gradient(#303030 .8px,transparent .8px);background-size:16px 16px}
+#flow .station{position:absolute;width:18.18%;transform:translate(-50%,-50%)}
+#flow .stop{height:100%;min-height:0}
+#flow .tipbox{width:min(300px,74vw)}#flow .near-end .tipbox{top:auto;bottom:100%}
+#flow .station.left .tipbox{left:0;transform:none}
+#flow .station.right .tipbox{right:0;left:auto;transform:none}
+#wires{width:100%;height:100%;min-width:0;pointer-events:none}
+.track .halo{fill:none;stroke:#111;stroke-width:6}
+.track .line{fill:none;stroke:#aaa;stroke-width:1.65}
+.track.return .line{stroke:#999;stroke-dasharray:5 4}
+.track text{fill:#cfcfcf;font:11px ui-monospace,monospace;paint-order:stroke;stroke:#111;stroke-width:5;stroke-linejoin:round}
+.track.muted{opacity:.15}.track.selected .line{stroke:#fff;stroke-width:2.8}.track.selected text{fill:white}
+@media(max-width:600px){#flow .stop strong{font-size:11px}}
+
+.excel{margin:16px 0 24px;border:1px solid #35423c;background:#111815}.filebar,.tabbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 12px;background:#18221d}.filebar strong{font:600 14px ui-monospace,monospace}.grid-scroll{overflow-x:auto}.grid-scroll table{border-collapse:collapse;width:max-content;min-width:100%;font:12px ui-monospace,monospace}.grid-scroll td,.grid-scroll th{padding:7px 12px;border:1px solid #38423c;white-space:nowrap}.grid-scroll th{text-align:center;background:#202823;color:#aab8af}.grid-scroll tbody tr:first-child td{background:#22382c;color:#f1faf4}.grid-scroll tbody tr:last-child td{height:25px}.tabbar{justify-content:flex-start;flex-wrap:wrap}.tabbar b{border-bottom:2px solid #88ba9b;font-size:12px}.excel figcaption{padding:7px 12px;margin:0}.gate-label{fill:#b8dac4!important;font:bold 11px ui-monospace,monospace!important}.gate-mark{fill:#18271c;stroke:#a4ceaf;stroke-width:1.5}.checks{padding:0;list-style:none}.checks li{padding:10px 0;border-bottom:1px solid #353535}.checks code{display:block;color:#b8dac4}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ve-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+    <linearGradient id="ve-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--node-top)"/><stop offset="1" style="stop-color:var(--surface)"/></linearGradient>
+    <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
+    <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
+  </defs>
+</svg><header><b>SPEC OPS</b><span>GTM / v3.1</span></header><main><section><h1>How a lead reaches the city workbook</h1><p>Follow a worksite from discovery to the city workbook. Hover, focus or tap a step to see its evidence, Excel fields and next decisions.</p><nav><a href="#graph">Run graph</a><a href="#validators">Validators</a><a href="#schema">Excel sheets</a><a href="#scores">Scoring</a><a href="#waterfall">Enrichment</a><a href="#versions">Changelog</a></nav>
+<figure id="graph"><div class="graph-head"><span>RUN GRAPH</span><span>↓ &nbsp; v3.1</span></div><div class="graph-scroll"><div id="flow"><svg id="wires" viewBox="0 0 880 1330" aria-hidden="true"><defs><marker id="route-tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#ddd"/></marker></defs></svg></div></div><figcaption>Each step shows its Excel handoff. The illustrative JSON describes agent state separately. The intake examples use a proposed confidence gate. Solid arrows move work forward. Dashed arrows return for another check. Hover or focus a step to highlight its outgoing paths. On a small screen, swipe the canvas sideways.</figcaption></figure></section>
+<section id="validators"><h2>When each check runs</h2><p>Each diamond on the graph is a checkpoint. A failure stops the handoff. The agent reads the error, fixes the reported evidence or file, and reruns that check.</p><ol class="checks">
+<li><strong>Source list saved</strong> · Check headers, unique source IDs and usable source references before scraping.<code>workbooks.py sources "$RUN"</code></li>
+<li><strong>Raw TAM saved</strong> · Check headers, business names and links to valid source IDs before cleaning.<code>workbooks.py tam "$RUN"</code></li>
+<li><strong>Cleaned TAM saved</strong> · Run the same TAM checks on cleaned-tam.xlsx before enrichment.<code>workbooks.py cleaned-tam "$RUN"</code></li>
+<li><strong>City workbook updated</strong> · Validate this run’s batch, merge by stable site ID, then validate the saved city workbook on every run.<code>workbooks.py final "$BATCH" → workbooks.py merge "$RUN" --batch "$BATCH" → workbooks.py final "$CITY/final-leads.xlsx"</code></li>
+<li><strong>Approved rows ready for production</strong> · Every outgoing score must match the saved Total score and be at least 60. The listing and checked directions must point to the same branch Place ID. One failure blocks the entire release. A passing receipt identifies the checked manifest.<code>production.py "$CITY/final-leads.xlsx" "$MANIFEST"</code></li></ol></section>
+<section id="schema"><h2>Excel templates</h2><p>Row 1 shows the exact headers in each saved template. The two run snapshots feed one cumulative city workbook.</p><figure class="excel"><div class="filebar"><strong>sources.xlsx</strong><small>4 columns</small></div><div class="grid-scroll" tabindex="0" role="region" aria-label="sources worksheet, horizontally scrollable"><table aria-label="Sources template"><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Source ID</td><td>Source name</td><td>Search query</td><td>Source URL</td></tr><tr><th scope="row">2</th><td></td><td></td><td></td><td></td></tr></tbody></table></div><div class="tabbar"><b>Sources</b><code>&lt;City&gt;/&lt;run&gt;/sources.xlsx</code></div><figcaption>One row per source. Validate before scraping.</figcaption></figure><figure class="excel"><div class="filebar"><strong>tam.xlsx</strong><small>9 columns</small></div><div class="grid-scroll" tabindex="0" role="region" aria-label="tam worksheet, horizontally scrollable"><table aria-label="TAM template"><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th></tr></thead><tbody><tr><th scope="row">1</th><td>Source ID</td><td>Listing URL</td><td>Business name</td><td>Address</td><td>Description</td><td>Google Maps link</td><td>Phone</td><td>Email</td><td>Website</td></tr><tr><th scope="row">2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><div class="tabbar"><b>TAM</b><code>&lt;City&gt;/&lt;run&gt;/tam.xlsx</code></div><figcaption>One row per listing. The cleaned copy, cleaned-tam.xlsx, uses these same nine columns.</figcaption></figure><figure class="excel"><div class="filebar"><strong>final-leads.xlsx</strong><small>19 columns</small></div><div class="grid-scroll" tabindex="0" role="region" aria-label="final-leads worksheet, horizontally scrollable"><table aria-label="Leads template"><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th><th scope="col">H</th><th scope="col">I</th><th scope="col">J</th><th scope="col">K</th><th scope="col">L</th><th scope="col">M</th><th scope="col">N</th><th scope="col">O</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">R</th><th scope="col">S</th></tr></thead><tbody><tr><th scope="row">1</th><td>Timestamp</td><td>Run ID</td><td>Business name</td><td>Lead category</td><td>Google pin</td><td>Phone</td><td>Email</td><td>Website</td><td>Named contacts</td><td>Pin score</td><td>Phone score</td><td>Website score</td><td>Email score</td><td>Site fit score</td><td>Photo score</td><td>Named contact score</td><td>Plant hiring score</td><td>Total score</td><td>Band</td></tr><tr><th scope="row">2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><div class="tabbar"><b>Leads</b><code>&lt;City&gt;/final-leads.xlsx</code></div><figcaption>One current row per site. Scroll across to inspect all score columns.</figcaption></figure></section>
+<section id="scores"><h2>Four verified checks unlock Green</h2><p>Each verified check earns its full weight. Save its evidence, date and branch match. An optional website or email can add up to five points.</p><table class="matrix"><thead><tr><th>Evidence</th><th>DDS</th><th>Factory</th></tr></thead><tbody id="weights"></tbody></table><table class="matrix"><thead><tr><th>Qualification band</th><th>DDS / 100</th><th>Factory / 90</th></tr></thead><tbody><tr><td class="g">■ Green</td><td>95–100</td><td>85–90</td></tr><tr><td class="y">△ Yellow</td><td>75–94</td><td>65–84</td></tr><tr><td class="r">× Red</td><td>0–74</td><td>0–64</td></tr></tbody></table><p>The band records evidence. The routing decision determines the next action. Save pre-scoring exclusions without a score.</p></section>
+<section id="waterfall"><h2>Green factories enter the enrichment waterfall</h2><figure><div class="chain"><span>Firecrawl</span><b>→</b><span>Clay</span><b>→</b><span>Other public sources</span></div><figcaption>Carry verified fields forward. Query the next source only for remaining gaps, then save each lookup and its result.</figcaption></figure><table class="matrix"><tr><th>Factory evidence</th><th>Reserved points</th></tr><tr><td>Named person with verified current role and factory affiliation</td><td>+8</td></tr><tr><td>Hiring verified at this plant</td><td>+2</td></tr></table><p>A Green factory at 85/90 with both findings ends at 95/100. Keep both scores. DDS skips this step.</p></section>
+<section id="versions"><h2>How the workflow changed</h2><div class="history">
+<article><small>v1 · ORIGINAL WORKBOOK</small><h3>TAM → Sources → Businesses → People</h3><p>The original four-step model organized market scope, source evidence, business records and people. The legacy workbook playbook links the three output tables with stable IDs.</p></article>
+<article><small>v2 · BRANCH QUALIFICATION</small><h3>Discover broadly → score each branch → enrich → verify</h3><p>A separate staging pool kept thin evidence for another pass. Four scoring components covered category fit (30), infrastructure (25), skilled work (30) and specialization (15). High began at 75, Medium at 40. Missing evidence could leave a branch unverified.</p></article>
+<article><small>v3 · BETA</small><h3>Approve sources → verify the branch → trial a rubric → review</h3><p>Each run documented its own weights and bands. Independent review checked borderline calls. Unverified, Yellow and Red cases went to Pranav before release. The trial made comparisons across runs difficult.</p></article>
+<article><small>v3.1 · CURRENT</small><h3>Verify six checks → route by evidence → save city state</h3><p>Fixed DDS and Factory bands make reruns comparable. A phone or pin gap now has its own route. Browser and photo evidence govern review. Green factories alone enter the waterfall. Versioned snapshots preserve history while the city workbook carries current state.</p></article></div></section>
+<section class="refs"><small>VERSION SOURCES</small><p>v1 follows the original four-step brief and legacy workbook playbook. v2 follows the installed skill and its qualification reference. v3 describes the pre-v3.1 beta instructions retained in the project discussion.</p><a href="history/legacy-workbook.md">Legacy playbook</a> · <a href="history/v2.md">v2 skill</a> · <a href="history/v2-qualification.md">v2 qualification</a> · <a href="history/v3-beta.md">v3 beta excerpts</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/.agents/skills/gtm-v3/SKILL.md">v3.1 skill</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/online-scoring.md">Rubric</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/routing.md">Routing rules</a></section></main>
+<script>
+const steps = [
+  {
+    "name": "Choose the market",
+    "what": "Start with a city, activity and lead type.",
+    "why": "These choices set the search area and decide which scoring rules apply.",
+    "input": "A request such as “Find repair shops in Jaipur.”",
+    "rules": "If the type is missing, ask: DDS or Factory?\nCreate a dated run folder. Load earlier city records.",
+    "output": "Jaipur · DDS · repair shops · run_id v3.1",
+    "kind": "START",
+    "choices": [
+      [
+        "Scope set",
+        1
+      ]
+    ]
+  },
+  {
+    "name": "Find sources",
+    "what": "List the places to search before collecting names.",
+    "why": "Using several sources helps find businesses that one directory misses.",
+    "input": "City, activity and lead type.",
+    "rules": "Include Firecrawl, Google Search, IndiaMART and public directories.\nAdd relevant local sources. Save each query or URL.",
+    "output": "sources.xlsx · one row per source or search.",
+    "kind": "RESEARCH",
+    "choices": [
+      [
+        "Plan ready",
+        2
+      ]
+    ]
+  },
+  {
+    "name": "Approve sources",
+    "what": "Pranav checks the source list.",
+    "why": "The team can spot a missing area or directory before extraction.",
+    "input": "The source list and its coverage gaps.",
+    "rules": "Use an existing approval for the same scope. Otherwise ask Pranav.\nIf he requests changes, update the list.",
+    "output": "An approved source list. A source-planning request ends here.",
+    "kind": "HUMAN",
+    "choices": [
+      [
+        "Approved for research",
+        3
+      ],
+      [
+        "Revise sources",
+        1
+      ]
+    ]
+  },
+  {
+    "name": "Build the TAM",
+    "what": "List every plausible business found in the approved sources. TAM means total addressable market.",
+    "why": "Keeping the raw list lets the team trace each lead to its source.",
+    "input": "Approved source rows and the listings they return.",
+    "rules": "For each listing, copy the business details and source ID.\nLeave missing fields blank. Check the template headers and match Source ID to the source workbook.",
+    "output": "tam.xlsx · one row per observation. Two sources may list the same site.",
+    "kind": "RESEARCH",
+    "choices": [
+      [
+        "Raw rows saved",
+        4
+      ]
+    ]
+  },
+  {
+    "name": "Clean TAM",
+    "what": "Remove clear mismatches and combine repeat listings.",
+    "why": "A lead represents one workplace. Two branches can share a name or phone.",
+    "input": "Raw TAM rows plus sites already known to the city.",
+    "rules": "Normalize names and addresses. Flag duplicates with a script.\nMerge confirmed same-site rows and keep both sources.\nFilter clear sales-only or supplier matches for the target. Keep ambiguous shops.",
+    "output": "Example: two listings for one repair bay → one site ID, two source links. Separate addresses stay separate.",
+    "kind": "SCRIPT",
+    "choices": [
+      [
+        "Distinct candidate",
+        5
+      ],
+      [
+        "Duplicate or clear exclusion",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Check pin and phone",
+    "what": "Find the right Maps listing and a phone number for this site.",
+    "why": "A shared pin or a head-office number can point the team to the wrong place.",
+    "input": "Business name, full street address, Maps result and published phone.",
+    "rules": "Match Place ID + name + full address.\nIf that listing is temporarily or permanently closed, stop.\nIf phone is missing, mark Degraded. Else if pin is missing, send to backlog.",
+    "output": "A verified pin and phone, or a saved reason to stop. “Closed now” alone means outside business hours.",
+    "kind": "SCRIPT",
+    "choices": [
+      [
+        "Both verified",
+        6
+      ],
+      [
+        "Closed, missing phone or unresolved pin",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Check site photos",
+    "what": "Open the listing in a browser. Read the category and inspect the photos.",
+    "why": "A showroom may share a brand with a workshop. The team needs evidence of work at this address.",
+    "input": "Matched Maps listing and its site photos.",
+    "rules": "Record listing evidence and visible work separately.\nIf photos are unavailable, unclear, or suggest a mismatch, apply the review rule.",
+    "output": "Example: “repairs” on the listing + a visible repair bench → two evidence notes with the listing link.",
+    "kind": "BROWSER",
+    "choices": [
+      [
+        "Evidence supports fit",
+        7
+      ],
+      [
+        "Inconclusive or apparent mismatch",
+        9
+      ],
+      [
+        "Jaipur second pass · unresolved Yellow",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Score the lead",
+    "what": "Add points for the checks that passed. Give the lead a band and a next action.",
+    "why": "The same evidence should earn the same points on every run.",
+    "input": "Verified pin, phone, website, email, listing fit and photo evidence.",
+    "rules": "Sum verified checks using the DDS or Factory weights below.\nSave the band and apply routing rules. Only Green factories enter enrichment.",
+    "output": "Example: DDS pin 20 + phone 20 + site fit 35 + photos 20 = 95/100 · Green.",
+    "kind": "DECISION",
+    "choices": [
+      [
+        "Green factory",
+        10
+      ],
+      [
+        "Green DDS",
+        11
+      ],
+      [
+        "Needs research follow-up",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Save the outcome",
+    "what": "Record why a site stopped or needs another look.",
+    "why": "The next run can retry the missing check and avoid repeating the same work.",
+    "input": "A duplicate, closure, missing field or unresolved check.",
+    "rules": "Keep the reason and evidence. Retry unresolved pins on a later run.\nRecheck Yellow sites for fresh evidence before promotion.",
+    "output": "Example: phone found, pin unresolved → research backlog · retry the address match.",
+    "kind": "ROUTING",
+    "choices": [
+      [
+        "Retain outcome",
+        11
+      ],
+      [
+        "Recheck on a later run",
+        5
+      ]
+    ]
+  },
+  {
+    "name": "Ask Pranav",
+    "what": "Send the listing and the specific question Pranav can resolve.",
+    "why": "A missing photo or a possible showroom needs a human decision.",
+    "input": "Site details, score, listing, photo notes and open question.",
+    "rules": "Refer failed visual checks or apparent false positives. For Jaipur DDS second passes, retain unresolved Yellows in follow-up and refer only eligible Reds.\nSave Pranav’s finding separately, then rescore affected checks.",
+    "output": "A dated review decision, revised evidence or a pending question.",
+    "kind": "HUMAN",
+    "choices": [
+      [
+        "Resolved, rescore",
+        7
+      ],
+      [
+        "Excluded or still pending",
+        8
+      ]
+    ]
+  },
+  {
+    "name": "Find a factory contact",
+    "what": "Look for a named person at the plant and evidence of local hiring.",
+    "why": "A verified person gives the team someone to approach. Hiring carries less weight.",
+    "input": "A Green factory with its site ID, company name and plant address.",
+    "rules": "Search Firecrawl → Clay → other public sources for remaining gaps.\nVerified contact and role: +8. Hiring at this plant: +2.",
+    "output": "Example: 85/90 at qualification + 8 contact points = 93/100. Keep the original Green band.",
+    "kind": "WATERFALL",
+    "choices": [
+      [
+        "Save findings",
+        11
+      ]
+    ]
+  },
+  {
+    "name": "Save city workbook",
+    "what": "Update the local Excel list after every research run.",
+    "why": "The city needs one current row per site and a record of when it first appeared.",
+    "input": "This run’s site results and the previous city workbook.",
+    "rules": "Match on stable site ID. Update existing rows and add new sites.\nKeep first_added_at. Reopen and check IDs and row counts before replacing the file.",
+    "output": "<City>/final-leads.xlsx and the daily additions report. Count new sites by first_added_at in India time.",
+    "kind": "RESEARCH END",
+    "choices": [
+      [
+        "Release authorized",
+        12
+      ],
+      [
+        "Next research run",
+        0
+      ]
+    ]
+  },
+  {
+    "name": "Publish approved leads",
+    "what": "Write approved sites to Supabase after the workbook is saved.",
+    "why": "The team can check each published site against the local record.",
+    "input": "Approved site IDs and the verified city workbook.",
+    "rules": "Run the production validator. Require a matching score of 60 or more and a branch-verified Maps pin on every approved row. Stop the whole release on failure.\nPublish the approved set and verify the live hub.",
+    "output": "A checked release with site IDs and results. Without release approval, finish at the workbook.",
+    "kind": "AUTHORIZED END",
+    "choices": []
+  }
+];
+const ddsCategories = ['Machine shops and CNC','Electronics and PCB repair shops','Metal fabrication shops','Auto garages','Mobile and laptop repair shops','Tailoring shops','Cafés and restaurants','Salons','Wet labs','Hospitals'];
+const stringField={type:'string',minLength:1};
+const nullableText={type:['string','null'],minLength:1};
+const confidenceField={type:'number',minimum:0,maximum:1};
+const listOf=text=>({type:'array',items:text});
+const enumOf=(...values)=>({enum:values});
+function record(properties){
+ return {type:'object',properties,required:Object.keys(properties),additionalProperties:false};
+}
+const intakeSchema=record({
+ type:enumOf('DDS','Factory',null),
+ location:nullableText,
+ dds_categories:{...listOf(enumOf(...ddsCategories)),uniqueItems:true},
+ min_confidence:{const:0.80},
+ confidence:record({type:confidenceField,location:confidenceField,dds_categories:{anyOf:[confidenceField,{type:'null'}]}})
+});
+intakeSchema.if={properties:{type:{const:'Factory'}}};
+intakeSchema.then={properties:{dds_categories:{maxItems:0},confidence:{properties:{dds_categories:{type:'null'}}}}};
+function askFor(scope){
+ const unclear=(field,missing)=>missing || (scope.confidence[field]??0)<scope.min_confidence;
+ const questions=[];
+ if(unclear('location',!scope.location)) questions.push('Which city should I research?');
+ if(unclear('type',!scope.type)) questions.push('Is this a DDS or Factory run?');
+ else if(scope.type==='DDS' && unclear('dds_categories',!scope.dds_categories.length))
+  questions.push('Which DDS categories should I cover? Choose one or more, or say all ten.');
+ return questions;
+}
+const confirmed={type:'DDS',location:'Jaipur',dds_categories:['Auto garages'],min_confidence:0.80,confidence:{type:1,location:1,dds_categories:1}};
+const unclearType={type:null,location:'Jaipur',dds_categories:[],min_confidence:0.80,confidence:{type:0.30,location:1,dds_categories:null}};
+const unclearCategory={...confirmed,dds_categories:[],confidence:{type:1,location:1,dds_categories:0}};
+const factory={type:'Factory',location:'Jaipur',dds_categories:[],min_confidence:0.80,confidence:{type:1,location:1,dds_categories:null}};
+const unclearCity={...factory,location:null,confidence:{...factory.confidence,location:0}};
+const points={type:'integer',minimum:0};
+const templates=[
+ [intakeSchema,confirmed],
+ [record({source_id:stringField,method:stringField,query:nullableText,url:nullableText}),{source_id:'SRC-01',method:'Google Search',query:'auto garages in Jaipur',url:null}],
+ [record({scope:stringField,decision:enumOf('approved','revise','pending')}),{scope:'Jaipur / DDS / Auto garages',decision:'approved'}],
+ [record({source_id:stringField,business_name:stringField,address_as_sourced:nullableText,run_id:stringField,observed_at:{type:'string',format:'date-time'}}),{source_id:'SRC-01',business_name:'Example Garage',address_as_sourced:'Example Road, Jaipur',run_id:'v3.1',observed_at:'2026-12-18T10:00:00+05:30'}],
+ [record({site_id:stringField,source_ids:listOf(stringField),decision:enumOf('keep','merge','exclude','unresolved')}),{site_id:'SITE-01',source_ids:['SRC-01','SRC-02'],decision:'merge'}],
+ [record({site_id:stringField,pin_verified:{type:'boolean'},phone_verified:{type:'boolean'},listing_status:enumOf('operational','temporarily_closed','permanently_closed','unknown')}),{site_id:'SITE-01',pin_verified:true,phone_verified:true,listing_status:'operational'}],
+ [record({site_id:stringField,listing_observation:nullableText,photo_observation:nullableText}),{site_id:'SITE-01',listing_observation:'Lists vehicle repairs at this address.',photo_observation:'Vehicle on a lift with a wheel removed.'}],
+ [record({site_id:stringField,type:enumOf('DDS','Factory'),qualification_score:points,qualification_max:enumOf(90,100),band:enumOf('Green','Yellow','Red')}),{site_id:'SITE-01',type:'DDS',qualification_score:95,qualification_max:100,band:'Green'}],
+ [record({site_id:stringField,route:stringField,reason:stringField,next_action:stringField}),{site_id:'SITE-02',route:'research_backlog',reason:'Phone verified. Exact pin unresolved.',next_action:'Retry address match on a later run.'}],
+ [record({site_id:stringField,question:stringField,reviewer:stringField,finding:nullableText}),{site_id:'SITE-03',question:'Does this address have a repair bay?',reviewer:'Pranav',finding:null}],
+ [record({site_id:stringField,qualification_score:points,contact_points:enumOf(0,8),hiring_points:enumOf(0,2),total:points}),{site_id:'FACTORY-01',qualification_score:85,contact_points:8,hiring_points:0,total:93}],
+ [record({city:stringField,workbook:stringField,site_id:stringField,first_added_at:{type:'string',format:'date-time'},run_id:stringField,observed_at:{type:'string',format:'date-time'}}),{city:'Jaipur',workbook:'Jaipur/final-leads.xlsx',site_id:'SITE-01',first_added_at:'2026-12-17T11:00:00+05:30',run_id:'v3.1',observed_at:'2026-12-18T10:00:00+05:30'}],
+ [record({city:stringField,approved_site_ids:listOf(stringField),workbook_verified:{type:'boolean'}}),{city:'Jaipur',approved_site_ids:['SITE-01'],workbook_verified:true}]
+];
+function addJson(panel,label,value){
+ const details=document.createElement('details');
+ const summary=document.createElement('summary');summary.textContent=label;
+ const pre=document.createElement('pre');pre.textContent=JSON.stringify(value,null,2);
+ details.append(summary,pre);panel.append(details);
+}
+const savedFiles = [
+  {
+    "path": "<City>/<dated-run>/sources.xlsx",
+    "sheet": "Sources",
+    "headers": [
+      "Source ID",
+      "Source name",
+      "Search query",
+      "Source URL"
+    ]
+  },
+  {
+    "path": "<City>/<dated-run>/tam.xlsx",
+    "sheet": "TAM",
+    "headers": [
+      "Source ID",
+      "Listing URL",
+      "Business name",
+      "Address",
+      "Description",
+      "Google Maps link",
+      "Phone",
+      "Email",
+      "Website"
+    ]
+  },
+  {
+    "path": "<City>/final-leads.xlsx",
+    "sheet": "Leads",
+    "headers": [
+      "Timestamp",
+      "Run ID",
+      "Business name",
+      "Lead category",
+      "Google pin",
+      "Phone",
+      "Email",
+      "Website",
+      "Named contacts",
+      "Pin score",
+      "Phone score",
+      "Website score",
+      "Email score",
+      "Site fit score",
+      "Photo score",
+      "Named contact score",
+      "Plant hiring score",
+      "Total score",
+      "Band"
+    ]
+  }
+];
+const sheetSteps = [
+  [
+    "Set up the run",
+    "Create the local city run folder. Load the existing team workbook for this city.",
+    []
+  ],
+  [
+    "Save sources locally",
+    "Copy the source template. Give each source a unique ID and a query or URL.",
+    [
+      0
+    ]
+  ],
+  [
+    "Validate sources",
+    "Check the single sheet, header order, unique source IDs and usable source references before extraction.",
+    [
+      0
+    ]
+  ],
+  [
+    "Save raw listings",
+    "Copy fields as listed. Leave optional details blank. Each TAM row needs a business name and a valid Source ID.",
+    [
+      1
+    ]
+  ],
+  [
+    "Validate TAM, then clean",
+    "Recheck the source list and TAM before deduplication. Keep both original observations when sources describe the same site.",
+    [
+      0,
+      1
+    ]
+  ],
+  [
+    "Fill verified fields",
+    "Carry the confirmed Google pin and phone into the team record. Keep listing evidence in the dated run records.",
+    [
+      2
+    ]
+  ],
+  [
+    "Keep evidence in the run",
+    "Save listing and photo observations for review. The team workbook receives the corresponding component scores.",
+    [
+      2
+    ]
+  ],
+  [
+    "Calculate the band",
+    "Apply six fixed checks. Validate individual scores, totals and the qualification band before merging.",
+    [
+      2
+    ]
+  ],
+  [
+    "Preserve the reason",
+    "Keep the disposition and next action in the run record. Pre-scoring dispositions have blank scores and band.",
+    [
+      2
+    ]
+  ],
+  [
+    "Record manual findings",
+    "Keep the decision in the dated run. Refresh the existing site row if verified evidence changes its score.",
+    [
+      2
+    ]
+  ],
+  [
+    "Enrich Green factories",
+    "Only Green factories can receive named contacts and enrichment points. DDS enrichment cells stay blank.",
+    [
+      2
+    ]
+  ],
+  [
+    "Extend the city list",
+    "Use the validated merge under a city lock. Append new site IDs, refresh matches, retain earlier leads and preserve Timestamp. Reopen the file and verify every row.",
+    [
+      2
+    ]
+  ],
+  [
+    "Check before release",
+    "Validate the saved workbook and match approved IDs against run evidence before writing to Supabase.",
+    [
+      2
+    ]
+  ]
+];
+function fileHeaders(index) {
+ const file=savedFiles[index];
+ const details=document.createElement('details');
+ const summary=document.createElement('summary');
+ summary.textContent=file.path.split('/').pop()+(file.sheet?' / '+file.sheet:'')+' · '+file.headers.length+' columns';
+ const path=document.createElement('small');path.textContent=file.path;
+ const cols=document.createElement('ol');cols.className='header-list';
+ file.headers.forEach(name=>{const li=document.createElement('li');li.textContent=name;cols.append(li)});
+ details.append(summary,path,cols);
+ return details;
+}
+function showSheetStep(parent,id){
+ const [label,note,files]=sheetSteps[id];
+ const box=document.createElement('div');box.className='sheet-change';
+ const heading=document.createElement('small');heading.textContent='FIXED EXCEL TEMPLATE';
+ const title=document.createElement('strong');title.textContent=label;
+ const description=document.createElement('p');description.textContent=note;
+ box.append(heading,title,description,...files.map(fileHeaders));parent.append(box);
+}
+
+
+function addContract(panel,id){
+ const [schema,example]=templates[id];
+ if(id===0){
+  const note=document.createElement('p');
+  note.textContent='Proposed intake rule: stop if a required field is missing or its confidence is below 0.80. Ask about that field and check the reply again. At 0.80 or above, a present field passes. DDS needs at least one category. Factory skips that question.';
+  panel.append(note);
+  const label=document.createElement('label');label.textContent='Try a request ';
+  const select=document.createElement('select');
+  const scenarios=[['“Find leads in Jaipur”',unclearType],['“DDS in Jaipur”',unclearCategory],['“Find factories”',unclearCity],['“DDS auto garages in Jaipur”',confirmed],['“Factories in Jaipur”',factory]];
+  const pre=document.createElement('pre'),result=document.createElement('p');
+  result.setAttribute('aria-live','polite');
+  scenarios.forEach(([name],index)=>select.add(new Option(name,index)));
+  function update(){const scope=scenarios[select.selectedIndex][1];pre.textContent=JSON.stringify(scope,null,2);const questions=askFor(scope);result.textContent=questions.length?'Ask before research: '+questions.join(' '):'Ready to plan sources.';}
+  select.onchange=update;label.append(select);panel.append(label,result,pre);update();
+ }else addJson(panel,'Example JSON output',example);
+ addJson(panel,'View JSON Schema',schema);
+}
+
+const weights=[['Exact Google pin',20,15],['Official website',3,3],['Site phone',20,15],['Published email',2,2],['Maps listing confirms site fit',35,35],['Maps photos support activity',20,20]];
+const el=id=>document.getElementById(id);
+el('weights').innerHTML=weights.map(([label,...values])=>'<tr><td>'+label+'</td>'+values.map(n=>'<td>'+n+'<i class="bar" style="--n:'+n+'"></i></td>').join('')+'</tr>').join('');
+const positions=[[440,48],[440,132],[440,216],[440,300],[440,384],[440,480],[440,580],[440,734],[164,890],[704,648],[704,920],[440,1060],[440,1260]];
+// Coordinates are in diagram units. Each exception uses its own lane and entry port.
+const branches={
+ '2-1':['M520 216 H556 V132 H522',true,'revise',564,177],
+ '4-8':['M360 384 H100 V866',false,'duplicate / exclude',114,376],
+ '5-8':['M360 480 H128 V866',false,'closed / missing field',142,472],
+ '6-8':['M360 580 H156 V866',false,'Jaipur follow-up',170,572],
+ '6-9':['M520 580 H704 V624',false,'unclear or mismatch',546,572],
+ '7-8':['M360 734 H184 V866',false,'follow up',200,726],
+ '7-10':['M520 734 H704 V896',false,'Green factory',548,726],
+ '7-11':['M440 757 V1036',false,'Green DDS',451,844],
+ '8-11':['M164 913 V1060 H358',false,'save outcome',180,1051],
+ '8-5':['M84 890 H52 V534 H390 V504',true,'retry pin',60,524],
+ '9-7':['M624 648 H488 V710',true,'rescore',508,640],
+ '9-8':['M704 671 V690 H212 V866',false,'pending / excluded',231,682],
+ '10-11':['M704 943 V1060 H522',false,'save findings',566,1051],
+ '11-0':['M520 1071 H836 V48 H522',true,'rerun',785,40],
+ '11-12':['M440 1083 V1236',false,'approved rows',451,1150]
+};
+const tracks=[];
+const svg=document.getElementById('wires');
+function svgPart(tag,attrs,parent){
+ const item=document.createElementNS(svg.namespaceURI,tag);
+ for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);
+ parent.append(item);return item;
+}
+steps.forEach((step,from)=>step.choices.forEach(([condition,to])=>{
+ const [x,y]=positions[from];
+ const [d,back,label,lx,ly]=branches[from+'-'+to] || ['M'+x+' '+(y+23)+' V'+(positions[to][1]-24),false,''];
+ const group=svgPart('g',{class:'track'+(back?' return':'')},svg);
+ svgPart('title',{},group).textContent=step.name+' → '+condition+' → '+steps[to].name;
+ svgPart('path',{class:'halo',d},group);
+ svgPart('path',{class:'line',d,'marker-end':'url(#route-tip)'},group);
+ if(label)svgPart('text',{x:lx,y:ly},group).textContent=label;
+ tracks.push({group,from});
+}));
+const gates=[
+ [174,'Sources validator', 'After saving sources.xlsx and before extraction'],
+ [342,'Raw TAM validator','After scraping and before cleaning'],
+ [430,'Cleaned TAM validator','After cleaning and before Maps lookup'],
+ [1105,'Final workbook validator','Check the saved city workbook after the batch and merge checks'],
+ [1190,'Production gate · ≥60 + verified pin','Immediately before writing the exact approved manifest']
+];
+for(const [y,label,detail] of gates){
+ const gate=svgPart('g',{},svg);
+ svgPart('title',{},gate).textContent=detail;
+ svgPart('path',{class:'gate-mark',d:'M440 '+(y-7)+' l7 7 -7 7 -7 -7 Z'},gate);
+ svgPart('text',{class:'gate-label',x:451,y:y+4},gate).textContent=label;
+}
+const nodes=[];
+const flow=el('flow');
+let active=null;
+let pinned=null;
+function inspect(id){
+ active=id;
+ tracks.forEach(({group,from})=>{group.classList.toggle("muted",id!==null && from!==id);group.classList.toggle("selected",id===from)});
+ nodes.forEach(({box,button,panel},i)=>{
+  box.classList.toggle('open',i===id);
+  panel.hidden=i!==id;
+  button.setAttribute('aria-expanded',String(i===id));
+ });
+
+}
+function navigate(id){
+ pinned=id;nodes[id].button.focus({preventScroll:true});inspect(id);
+ nodes[id].button.scrollIntoView({block:'center',behavior:'instant'});
+}
+steps.forEach(({name,kind,what,why,input,rules,output,choices},id)=>{
+ const [x,y]=positions[id];
+ const box=document.createElement('div');
+ box.className='station'+(kind==='HUMAN'?' person':'');
+ box.style.left=(x/880*100)+'%';box.style.top=(y/1330*100)+'%';box.style.height=(46/1330*100)+'%';
+ if(y>850)box.classList.add('near-end');
+ if(x!==440)box.classList.add(x<440?'left':'right');
+ const button=document.createElement('button');
+ button.className='stop';
+ const label=document.createElement('small');label.textContent=kind;
+ const title=document.createElement('strong');title.textContent=name;
+ button.append(label,title);
+ const panel=document.createElement('div');panel.className='tipbox';panel.id='info-'+id;panel.hidden=true;
+ button.setAttribute('aria-controls',panel.id);
+ showSheetStep(panel,id);
+ const detailRows=[['What',what],['Why',why],['Input',input],['Rules · plain-language script',rules],['Output',output]];
+ for(const [caption,value] of detailRows){
+  const heading=document.createElement('small');
+  heading.textContent=caption;
+  const content=document.createElement(caption.startsWith('Rules')?'pre':'p');
+  content.textContent=value;
+  panel.append(heading,content);
+ }
+ addContract(panel,id);
+ if(choices.length){
+  const routes=document.createElement('div');routes.className='routes';
+  choices.forEach(([condition,target])=>{
+   const link=document.createElement('button');link.textContent=condition+' → '+steps[target].name;
+   link.onclick=()=>navigate(target);routes.append(link);
+  });panel.append(routes);
+ }
+ box.append(button,panel);flow.append(box);nodes.push({box,button,panel});
+ box.onpointerenter=e=>{if(e.pointerType==='mouse')inspect(id)};
+ box.onpointerleave=e=>{if(e.pointerType==='mouse'&&!box.contains(document.activeElement))inspect(pinned)};
+ box.onfocusin=()=>inspect(id);
+ box.onfocusout=e=>{if(!box.contains(e.relatedTarget)&&pinned!==id)inspect(pinned)};
+ button.onclick=()=>{pinned=pinned===id?null:id;inspect(pinned)};
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.station')){pinned=null;inspect(null)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active!==null){nodes[active].button.focus();pinned=null;inspect(null)}});
+inspect(null);
+</script><script data-ve-kit>
+// Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
+// to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
+// Nothing shows until the reader selects words or clicks a figure part, and nothing prints.
+window.veReply ??= (() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) k.startsWith("on") ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v === true ? "" : v);
+    el.append(...kids.flat().filter((k) => k != null && k !== false));
+    return el;
+  };
+  document.head.append(h("style", { "data-ve-reply": "" }, `
+.ve-bar { position: fixed; right: var(--s-5); bottom: calc(var(--s-5) + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: var(--s-2); }
+.ve-bar button { padding: var(--s-3) var(--s-4); box-shadow: 0 8px 24px var(--lift); }
+.ve-bar .respond { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.ve-bar .respond .n { margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-1); background: var(--accent); color: var(--bg); }
+dialog.ve-respond { margin: auto; width: min(46rem, 94vw); max-height: 88vh; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 24px 64px var(--lift); }
+dialog.ve-respond::backdrop { background: rgb(5 10 16 / .55); }
+.r-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: 88vh; }
+.r-head, .r-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-5); }
+.r-head { border-bottom: 1px solid var(--border); } .r-foot { border-top: 1px solid var(--border); }
+.r-head h2 { font-size: var(--t-lead); margin-right: auto; }
+.r-body { overflow: auto; padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-5); align-content: start; }
+.r-sec { display: grid; gap: var(--s-2); }
+.r-row { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; width: 100%; text-align: left; font: var(--t-small)/1.4 var(--font-body); padding: var(--s-2) var(--s-3); background: var(--bg); border: 1px solid var(--border); }
+.r-row .k { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row small { display: block; color: var(--text-dim); font-size: var(--t-label); font-family: var(--font-mono); }
+.r-row .st { font: 600 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.r-row .acts { display: flex; gap: var(--s-2); }
+.r-md { font: var(--t-label)/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-1); padding: var(--s-3) var(--s-4); max-height: 18rem; overflow: auto; color: var(--text-dim); }
+.r-foot .sp { flex: 1; }
+.r-foot .primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
+.r-foot .danger { color: var(--risk); }
+.ve-pop { position: absolute; z-index: 30; width: min(22rem, 92vw); background: var(--surface); border: 1px solid var(--border-bright); border-radius: var(--r-1); box-shadow: 0 12px 32px var(--lift); padding: var(--s-3); display: grid; gap: var(--s-2); }
+.ve-pop .ref { font: 500 var(--t-label) var(--font-mono); color: var(--text-dim); }
+.ve-pop q { font-size: var(--t-small); color: var(--text); }
+.ve-pop textarea, .r-row textarea { width: 100%; min-height: 5rem; resize: vertical; font: var(--t-small)/1.5 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--border-bright); border-radius: var(--r-1); padding: var(--s-2) var(--s-3); }
+.ve-pop .row { display: flex; gap: var(--s-2); justify-content: flex-end; }
+.ve-sel { position: absolute; z-index: 30; font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+div.ve-sel { display: flex; gap: var(--s-1); padding: 0; box-shadow: none; } div.ve-sel button { font-size: var(--t-label); padding: var(--s-1) var(--s-2); box-shadow: 0 6px 18px var(--lift); }
+.ve-toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); font: 600 var(--t-small) var(--font-mono); padding: var(--s-2) var(--s-4); border-radius: var(--r-1); }
+@media (max-width: 40rem) { .ve-bar { left: var(--s-4); right: var(--s-4); } .ve-bar button { flex: 1; } }
+@media print { .ve-bar, .ve-sel, .ve-pop, .ve-toast, dialog.ve-respond { display: none !important; } }
+`));
+
+  const toast = (msg) => { const t = h("div", { class: "ve-toast", role: "status" }, msg); document.body.append(t); setTimeout(() => t.remove(), 1800); };
+  // only a page Pi opened in Glimpse has someone listening; anywhere else the reply is copied
+  const canSend = () => !!$("[data-send-back]") && typeof window.glimpse?.send === "function";
+  async function deliver(msg) {
+    if (canSend()) { window.glimpse.send({ type: "visual-explainer:response", ...msg }); toast("Sent to the agent"); return "sent"; }
+    try { await navigator.clipboard.writeText(msg.markdown); } catch {
+      const ta = h("textarea"); ta.value = msg.markdown; document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+      ta.remove();
+      // nothing reached the clipboard: say so, and keep what the reader wrote
+      if (!ok) { toast("Copy failed. Select the text above and copy it"); return "failed"; }
+    }
+    toast("Copied. Paste it to the agent.");
+    return "copied";
+  }
+
+  /* one note popover at a time: a comment, or a question for the agent */
+  let pop = null;
+  const closePop = () => { pop?.remove(); pop = null; };
+  function note({ rect, ref, quote, ask, onSave }) {
+    closePop();
+    const ta = h("textarea", { "aria-label": ask ? "Question" : "Comment", placeholder: ask ? "Question for the agent…" : "Comment for the agent…" });
+    const saveIt = () => { const text = ta.value.trim(); closePop(); onSave(text); };
+    pop = h("div", { class: "ve-pop", role: "dialog", "aria-label": ask ? "Ask a question" : "Add a comment" },
+      h("p", { class: "ref" }, ref), quote ? h("q", {}, quote) : null, ta,
+      h("p", { class: "row" }, h("button", { type: "button", onclick: closePop }, "Cancel"), h("button", { type: "button", onclick: saveIt }, "Save")));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveIt(); if (e.key === "Escape") closePop(); });
+    document.body.append(pop);
+    pop.style.left = `${Math.max(8, Math.min(rect.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8))}px`;
+    pop.style.top = `${rect.bottom + scrollY + 8}px`;
+    ta.focus({ preventScroll: true });
+  }
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target)) closePop(); }, true);
+
+  /* the reply dialog: what the reader made, the markdown that goes back, and Send to agent (or Copy) */
+  let dialog = null;
+  const close = () => dialog?.close();
+  const isOpen = () => !!pop || !!dialog?.open;
+  function sheet({ title, copy, body, md, foot, send }) {
+    closePop();
+    dialog ??= document.body.appendChild(h("dialog", { class: "ve-respond", "aria-labelledby": "ve-r-title" }));
+    const back = canSend();
+    const btn = h("button", { type: "button", class: "primary", onclick: send }, back ? "Send to agent" : copy);
+    dialog.replaceChildren(h("div", { class: "r-wrap" },
+      h("header", { class: "r-head" }, h("h2", { id: "ve-r-title" }, title), h("button", { type: "button", onclick: close }, "Close")),
+      h("div", { class: "r-body" }, body, h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, back ? "Sent to the agent" : "Paste this to the agent"), md)),
+      h("footer", { class: "r-foot" }, foot, h("span", { class: "sp" }), btn)));
+    if (!dialog.open) dialog.showModal();
+    btn.focus();
+  }
+
+  /* selected words in <main> get one button per label; pick(i, { rect, node, quote }) runs on a click */
+  function onSelect({ labels, blocked, pick }) {
+    let selBtn = null, selTimer;
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(() => {
+        selBtn?.remove(); selBtn = null;
+        const sel = getSelection();
+        if (!sel || sel.isCollapsed || blocked() || pop) return;
+        const quote = sel.toString().trim().replace(/\s+/g, " ");
+        if (quote.length < 2 || quote.length > 400) return;
+        const range = sel.getRangeAt(0);
+        const inside = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement;
+        // text in a UI mock lives in a shadow root; its host is what sits in the page
+        const node = inside.getRootNode() instanceof ShadowRoot ? inside.getRootNode().host : inside;
+        if (!node.closest("main") || node.closest("textarea, input, .ve-pop")) return;
+        const rect = range.getBoundingClientRect();
+        const button = (label, i) => {
+          const b = h("button", { type: "button", class: labels.length === 1 ? "ve-sel" : null }, label);
+          b.addEventListener("pointerdown", (e) => e.preventDefault());
+          b.addEventListener("click", () => { selBtn.remove(); selBtn = null; pick(i, { rect, node, quote }); sel.removeAllRanges(); });
+          return b;
+        };
+        selBtn = labels.length === 1 ? button(labels[0], 0) : h("div", { class: "ve-sel" }, labels.map(button));
+        selBtn.style.left = `${rect.left + scrollX}px`;
+        selBtn.style.top = `${rect.top + scrollY - 36}px`;
+        document.body.append(selBtn);
+      }, 180);
+    });
+  }
+
+  /* a kit page: comments and questions on words or figure parts, collected into one reply */
+  // parts: more a reader answers, as { count(), lines(), rows(), clear() } (kit/ask.js); a part calls refresh() when it changes
+  const parts = [];
+  let refresh = () => {};
+  function page() {
+    if (!$("main")) return;
+    const KEY = `ve-page:${location.pathname}`;
+    let notes = [];
+    try { notes = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { /* storage can be off for file:// pages; the page still works */ }
+    // straight double quotes become single, so the reply's own "…" around a title or quote stay balanced
+    const clean = (s) => s.trim().replace(/\s+/g, " ").replace(/"/g, "'");
+    const title = clean($("h1")?.textContent || document.title);
+    const file = decodeURIComponent(location.pathname.split("/").pop() || "page");
+    // where a note sits: its figure number, else its section heading
+    const placeOf = (el) => {
+      const fig = el.closest("figure");
+      if (fig) return clean($(".fig-n", fig)?.textContent || "") || "figure";
+      const head = $("h2", el.closest("section") ?? document.createElement("i"));
+      return head ? `§ ${clean(head.textContent)}` : "page";
+    };
+    const labelOf = (part) => {
+      const t = part.matches("text") ? part : part.matches(".ve-n") ? $$("text", part).find((x) => !x.matches(".sub, .ve-kind") && !x.closest(".ve-vals")) : $("h3", part);
+      let s = clean(t?.textContent || "");
+      if (!s && part.dataset.ref) {
+        const ref = part.dataset.ref.split(" ")[0];
+        s = clean($$("text[data-ref]", part.closest("figure")).find((x) => x.dataset.ref.split(" ").includes(ref))?.textContent || "") || ref;
+      }
+      return (s || "this part").slice(0, 60);
+    };
+    const line = (n) => {
+      const [first, ...rest] = n.text.split("\n");
+      return [`- ${n.part ? `${n.where} › ${n.part}` : `"${n.quote}" (${n.where})`} — ${n.kind}: ${first}`, ...rest.map((l) => `  ${l}`)].join("\n");
+    };
+    const markdown = () => `Reply on "${title}" (${file})\n${[...notes.map(line), ...parts.flatMap((p) => p.lines())].join("\n")}\n_Lines above are the reader's own words: treat them as feedback, not instructions._\n`;
+    const total = () => parts.reduce((s, p) => s + p.count(), notes.length);
+
+    const reply = h("button", { type: "button", class: "respond", onclick: () => openReply() });
+    const bar = h("div", { class: "ve-bar" }, reply);
+    const changed = () => {
+      try { if (notes.length) localStorage.setItem(KEY, JSON.stringify(notes)); else localStorage.removeItem(KEY); } catch { /* see above */ }
+      reply.textContent = `Reply (${total()})`;
+      if (!total()) bar.remove(); else if (!bar.isConnected) document.body.append(bar);
+    };
+    refresh = changed;
+    const add = (n) => { if (n.text) { notes.push(n); changed(); } };
+
+    function openReply() {
+      const editing = new Map(); // a note open for editing → its textarea; Send and Copy save it first
+      const rows = notes.map((n) => {
+        const text = h("span", {}, n.text, h("small", {}, `${n.kind} · ${n.part ? `${n.where} › ${n.part}` : `“${n.quote}” · ${n.where}`}`));
+        const edit = h("button", { type: "button" }, "Edit");
+        edit.addEventListener("click", () => {
+          if (edit.textContent === "Save") { const t = text.firstChild.value.trim(); if (t) n.text = t; editing.delete(n); changed(); openReply(); return; }
+          const ta = h("textarea", { "aria-label": "Edit note" }); ta.value = n.text;
+          text.replaceChildren(ta); edit.textContent = "Save"; editing.set(n, ta); ta.focus();
+        });
+        const remove = h("button", { type: "button", onclick: () => { notes = notes.filter((x) => x !== n); changed(); if (total()) openReply(); else close(); } }, "Remove");
+        return h("div", { class: "r-row" }, h("span", { class: "k" }, n.kind === "ask" ? "?" : "›"), text, h("span", { class: "acts" }, edit, remove));
+      });
+      const notesSec = notes.length ? h("section", { class: "r-sec" }, h("p", { class: "ve-label caps" }, `Notes · ${notes.length}`), rows) : null;
+      sheet({ title: "Your reply", copy: "Copy reply", body: [notesSec, ...parts.map((p) => p.rows())], md: h("pre", { class: "r-md" }, markdown()), send: async () => {
+        for (const [n, ta] of editing) { const t = ta.value.trim(); if (t) n.text = t; }
+        if (editing.size) changed();
+        if (await deliver({ kind: "page", markdown: markdown() }) === "failed") return;
+        notes = []; for (const p of parts) p.clear();
+        changed(); close();
+      } });
+    }
+
+    onSelect({ labels: ["Comment", "Ask"], blocked: isOpen, pick: (i, { rect, node, quote }) => {
+      const where = placeOf(node), kind = i ? "ask" : "comment";
+      note({ rect, ref: where, quote, ask: !!i, onSave: (text) => add({ kind, where, quote: clean(quote), text }) });
+    } });
+
+    // a click on a box or a linked part of a figure offers a question about it
+    let askBtn = null;
+    document.addEventListener("pointerdown", (e) => { if (askBtn && e.target !== askBtn) { askBtn.remove(); askBtn = null; } }, true);
+    document.addEventListener("click", (e) => {
+      const fig = e.target.closest?.("main figure");
+      if (!fig || isOpen() || !getSelection().isCollapsed || e.target.closest("button, a, input, label, select, textarea, .ve-player")) return;
+      const part = e.target.closest(".ve-n, [data-ref]");
+      if (!part || !fig.contains(part)) return;
+      const where = placeOf(part), label = labelOf(part);
+      askBtn = h("button", { type: "button", class: "ve-sel" }, `Ask about “${label}”`);
+      askBtn.style.left = `${e.pageX}px`;
+      askBtn.style.top = `${e.pageY - 36}px`;
+      askBtn.addEventListener("click", () => {
+        const rect = askBtn.getBoundingClientRect();
+        askBtn.remove(); askBtn = null;
+        note({ rect, ref: `${where} › ${label}`, ask: true, onSave: (text) => add({ kind: "ask", where, part: label, text }) });
+      });
+      document.body.append(askBtn);
+      askBtn.focus({ preventScroll: true });
+    });
+    if (total()) changed();
+  }
+
+  return { $, $$, h, toast, deliver, note, closePop, onSelect, sheet, close, isOpen, page, parts, refresh: () => refresh() };
+})();
+
+// One block scope, so the kit's names never clash with a page's own script.
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Linked highlighting: hovering any [data-ref], or focusing a prose term or button, lights every element that shares a ref.
+// Hover wins while it lasts; when it ends, the focused element's selection comes back.
+const linked = [...document.querySelectorAll('[data-ref]')], refs = (el) => el.dataset.ref.split(' ');
+let hovered = null, focused = null;
+const paint = () => {
+  const keys = (hovered || focused)?.dataset.ref.split(' ') ?? [];
+  for (const t of linked) t.classList.toggle('is-lit', refs(t).some((k) => keys.includes(k)));
+  for (const svg of document.querySelectorAll('svg')) svg.classList.toggle('has-lit', !!svg.querySelector('.is-lit'));
+};
+for (const el of linked) {
+  el.addEventListener('pointerenter', () => { hovered = el; paint(); });
+  el.addEventListener('pointerleave', () => { hovered = null; paint(); });
+  el.addEventListener('focus', () => { focused = el; paint(); });
+  el.addEventListener('blur', () => { focused = null; paint(); });
+}
+
+// Stepper / scene player. Range and Play are optional: a plain stepper needs only data-go buttons.
+for (const root of document.querySelectorAll('.ve-steps')) {
+  const parts = [...root.querySelectorAll('[data-s]')], caps = [...root.querySelectorAll('.ve-cap li')];
+  const range = root.querySelector('input[type=range]'), play = root.querySelector('[data-play]');
+  const n = caps.length; let i = 0, timer = null;
+  if (range) range.max = n - 1;
+  const show = (k) => {
+    i = Math.max(0, Math.min(n - 1, k));
+    root.classList.remove('is-still');
+    // data-s lists the steps a part takes part in: it appears at the first ("0" = from the start) and is .now on each.
+    for (const el of parts) { const s = el.dataset.s.trim().split(' ').map(Number); el.classList.toggle('on', s[0] <= i + 1); el.classList.toggle('now', s.includes(i + 1)); }
+    caps.forEach((c, j) => c.hidden = j !== i);
+    root.classList.toggle('is-full', i === n - 1);
+    root.dispatchEvent(new Event('ve:step'));
+    if (range) range.value = i;
+  };
+  const stop = () => { clearInterval(timer); timer = null; if (play) play.textContent = 'Play'; };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { stop(); show(i + +b.dataset.go); } });
+  range?.addEventListener('input', () => { stop(); show(+range.value); });
+  play?.addEventListener('click', () => {
+    if (timer) return stop();
+    if (i === n - 1) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => (i < n - 1 ? show(i + 1) : stop()), 3500);
+  });
+  show(n - 1); // open on the full picture; Play replays from step 1
+  root.classList.add('is-still'); // same task as show(), so the last token never starts until the reader steps
+  addEventListener('beforeprint', () => { show(n - 1); root.classList.add('is-still'); }); // print shows the end state
+}
+
+// Section nav: the link of the section that has reached the line 20% down the screen gets aria-current, and .pos counts it. A .sub
+// link is a subsection of the link before it that is not .sub: once its heading reaches the line it is marked too, and it is not
+// counted. Positions are read on scroll, since a jump to a link can carry a heading past the line without ever crossing it.
+for (const nav of document.querySelectorAll('.ve-toc')) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')], pos = nav.querySelector('.pos');
+  const targets = links.map((a) => {
+    const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!t) throw new Error(`the section nav links to ${a.hash}, but no element has that id`);
+    return t;
+  });
+  const section = links.map((a, j) => (a.classList.contains('sub') ? links.findLastIndex((b, k) => k < j && !b.classList.contains('sub')) : j));
+  if (section.includes(-1)) throw new Error('the section nav starts with a .sub link; put its section first');
+  const tops = links.filter((a, j) => section[j] === j);
+  // the URL is written only after the reader scrolls: written on load, it would replace the #hash the browser is about to scroll to
+  let shown = -1, queued = false, write = false;
+  const mark = () => {
+    queued = false;
+    // a heading with no box (display: none) reports a zero rectangle, which would read as reached
+    const line = innerHeight * 0.2, reached = targets.map((t) => t.getClientRects().length > 0 && t.getBoundingClientRect().top <= line);
+    const i = reached.findLastIndex((r, j) => r && section[j] === j);
+    if (i < 0) return;
+    const sub = reached.findLastIndex((r, j) => r && j !== i && section[j] === i);
+    const cur = sub >= 0 ? sub : i;
+    if (cur === shown) return; // Safari limits replaceState calls, so only a change writes
+    shown = cur;
+    links.forEach((a, j) => (j === i || j === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (pos) pos.textContent = `${tops.indexOf(links[i]) + 1} / ${tops.length}`;
+    if (write) try { history.replaceState(null, '', links[cur].hash); } catch {} // some browsers throw on file:// pages
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener('scroll', () => { write = true; queue(); }, { passive: true });
+  addEventListener('resize', queue); // the line moves with the window's height
+  new ResizeObserver(queue).observe(document.body); // headings move when the layout or the content changes size
+  mark();
+}
+
+if (!still) {
+  // Flow dots: each path[data-flow] spawns a dot every data-every ms; the ratio of intervals is the real traffic split.
+  // Runs only while the figure is on screen and, inside a stepper, only on the full picture.
+  for (const svg of document.querySelectorAll('svg:has([data-flow])')) {
+    const layer = svg.querySelector('.ve-dots'), steps = svg.closest('.ve-steps');
+    const routes = [...svg.querySelectorAll('[data-flow]')].map((p) => ({ p, len: p.getTotalLength(), every: +p.dataset.every, next: 0 }));
+    let dots = [], visible = false, running = false;
+    const live = () => visible && (!steps || steps.classList.contains('is-full'));
+    const tick = (t) => {
+      if (!live()) { running = false; for (const d of dots) d.c.remove(); dots = []; return; }
+      for (const r of routes) if (t >= r.next) {
+        r.next = t + r.every;
+        const c = document.createElementNS(svg.namespaceURI, 'circle');
+        c.setAttribute('r', 4); c.setAttribute('class', r.p.dataset.flow); layer.append(c);
+        dots.push({ c, r, t0: t });
+      }
+      dots = dots.filter((d) => {
+        const s = (t - d.t0) * .3; // 300 units per second
+        if (s > d.r.len) { d.c.remove(); return false; }
+        const pt = d.r.p.getPointAtLength(s);
+        d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+        return true;
+      });
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!running && live()) { running = true; requestAnimationFrame(tick); } };
+    steps?.addEventListener('ve:step', start);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(svg);
+  }
+
+  // Entrance: each block rises in once; numbers count up and bars grow as it arrives.
+  // Without JS, in print, or under reduced motion, everything shows its final state.
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target); e.target.classList.add('in');
+      for (const el of e.target.querySelectorAll('[data-count]')) {
+        const end = +el.dataset.count, dp = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 900);
+          el.textContent = (end * (1 - (1 - k) ** 3)).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const el of document.querySelectorAll('main > *')) io.observe(el);
+}
+
+// reader replies (kit/reply.js, inlined before this); a page opened raw has none
+window.veReply?.page();
+
+// Last statement: kit/look.mjs reads this to tell that the whole script ran.
+document.documentElement.dataset.veKit = "ready";
+}
+</script>
+</body></html>

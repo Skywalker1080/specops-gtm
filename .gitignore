@@ -7,3 +7,4 @@
 *.xlsx
 *.docx
 /field-atlas/data/*.json
+!/.agents/skills/gtm-v3/assets/templates/*.xlsx

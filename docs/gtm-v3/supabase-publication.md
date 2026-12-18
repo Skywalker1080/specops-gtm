@@ -15,6 +15,14 @@ Check the live schema, triggers, manager and current hub update number. Reconcil
 
 Pune example • Aakar Foundry and Ampco metals share a marker. Aakar’s Place ID paired with coordinates opened Ampco. The same ID paired with Aakar’s name and address opened Aakar. A correct destination alone does not confirm the factory gate.
 
+### Mandatory v3.1 production gate
+
+Immediately before each authorized production write, run the skill’s `scripts/production.py "<City>/final-leads.xlsx" "<run>/approved-manifest.json"` using Python with openpyxl. Validate the exact rows and values to be written. Every row must have a verified workbook Total score of **60 or higher**, a positive Pin score and a branch-verified Google Maps destination. The cutoff is inclusive. Existing approval and hold rules still apply.
+
+Use the production ID in `id`. Add `site_id` if the stable workbook ID differs. Supply the actual outgoing score, Place ID, and Google pin (`score`, `place_id`, `maps_source`, or the existing `Score`, `Place ID`, `Maps` headers). Normalize verified short or legacy links to the Atlas link builder’s canonical branch search URL in the workbook and release. Open the directions preview, confirm the exact branch name and full address, then save the tested `directions` URL and boolean `directions_verified` in the manifest. Leave unresolved branches pending. The script checks recorded verification, link consistency, unique IDs, any supplied lat/lon bounds, and the workbook’s validated score.
+
+On exit 1 read stderr and stop the whole release. Fix the cited evidence or obtain approval for a revised subset and revalidate. On PASS save the JSON receipt in the run directory. Use only the checked manifest for ingestion, rerunning the gate if the workbook, selected rows or payload changes.
+
 ### Timing records
 
 The live timing table is `field_hubs.lead_timing`, keyed by `(city,id)`. The column name is `updated_at`. The live schema had no `updated_ai` column. Set a distinct transaction-local `specops.batch_id` before inserting the source records. Reuse the same batch ID for transactions belonging to one run. Do not directly populate the timing table.
