@@ -383,6 +383,65 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 .thresholds{width:100%;border-collapse:collapse;margin:12px 0}.thresholds td,.thresholds th{padding:12px 8px;border:1px solid #424742;text-align:center}.thresholds th:first-child{text-align:left}.thresholds td{font:clamp(14px,2.5vw,24px) ui-monospace,monospace}.thresholds td:nth-child(2){background:#271d1c}.thresholds td:nth-child(3){background:#29251b}.thresholds td:nth-child(4){background:#19271d}.thresholds [aria-current]{outline:2px solid #ddd;outline-offset:-3px}.cascade{--step:clamp(8px,3vw,34px)}.wf-stage,.wf-awards>div{border:1px solid #3e4540;background:#171b18;padding:12px 16px}.wf-stage h3{display:flex;align-items:center;gap:10px;font-size:17px}.wf-stage h3 small{color:#a6b7ac;font-family:monospace}.wf-stage p,.wf-foot{font-size:13px;line-height:1.45;color:#ced2ce;margin:5px 0 0}.wf-stage:nth-of-type(3),.wf-fork:nth-of-type(4){margin-left:var(--step)}.wf-stage:nth-of-type(5),.wf-fork:nth-of-type(6){margin-left:calc(2 * var(--step))}.wf-fork{display:flex;justify-content:space-between;gap:6px;padding:7px 4px;font:11px/1.4 ui-monospace,monospace;color:#bfc4c0}.wf-fork span+span{color:#9bc4a7}.wf-awards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wf-awards>div{display:flex;align-items:center;gap:12px}.wf-awards b{font:24px monospace;color:#add0b7}.wf-awards small{display:block}.wf-foot{margin-top:10px}@media(max-width:520px){.wf-awards{grid-template-columns:1fr}.thresholds td,.thresholds th{padding:8px 4px}.wf-fork{font-size:10px}}
 
 .outreach-flow details{max-width:680px;background:#171b18;border:1px solid #414841}.outreach-flow summary{cursor:pointer;padding:10px 14px;font-size:14px}.outreach-flow summary small{display:inline-block;min-width:10em;font:10px ui-monospace,monospace;color:#a7b8ac}.outreach-flow details p{margin:0;padding:0 14px 12px;font-size:13px;max-width:65ch}.outreach-flow .approval{border-style:dashed}.handoff{margin:3px 0 3px 18px;color:#b5bdb8;font:11px/1.7 ui-monospace,monospace}.crm-heading{margin-top:22px}.crm-stages{list-style:none;display:flex;flex-wrap:wrap;gap:6px 10px;padding:0}.crm-stages li{font-size:13px}.crm-stages li:not(:last-child)::after{content:' →';color:#929c94}.crm-exit{border-left:2px solid #a87169;padding-left:10px}@media(max-width:520px){.outreach-flow summary small{display:block;margin-bottom:3px}}
+.site-switch{margin:0;gap:0;align-self:stretch;align-items:stretch}
+.site-switch a{display:grid;place-items:center;margin:0;padding:0 16px;color:#b5b5b5;text-decoration:none;font:500 14px Geist,sans-serif;border-bottom:2px solid transparent}
+.site-switch a[aria-current]{border-color:#fff;color:#fff;background:#191919}
+#atlas[hidden],#pipeline[hidden],#atlas [hidden]{display:none!important}
+#atlas{max-width:880px;margin:0 auto}
+#atlas *{border-radius:0}
+#atlas .release-line,.compare-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#atlas .release-line{margin:28px 0 10px}
+#atlas h1{max-width:none;font-size:clamp(29px,4vw,40px)}
+#atlas .topic-switch{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0}
+#atlas button{font:500 14px/1.25 Geist,sans-serif;min-height:44px}
+#atlas button[aria-pressed=true]{background:#f1f1f1;color:#111}
+#atlas .topic-switch button{flex:auto}
+#atlas figure{margin:0;padding:0}
+#atlas figcaption{margin:0 0 12px;max-width:none;font-size:15px;color:#c5c5c5}
+#atlas figcaption strong{display:block;font:500 clamp(19px,3vw,24px)/1.3 "Red Hat Text",Geist,sans-serif;color:#fafafa;margin-bottom:4px}
+.compare-head{background:#191919;border:1px solid #424242;padding:0 12px}
+.compare-head span,#atlas .release-line small,#atlas .tech-status{font:500 11px/1.5 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#c7c7c7}
+.compare-head button{background:none;border:0;color:#eee;padding:4px}
+.compare-head button:hover{text-decoration:underline}
+#atlas .pair{display:grid;grid-template-columns:minmax(0,1fr) 12% minmax(0,1fr);max-width:800px;margin:0 auto}
+#atlas .pair svg,#atlas dialog svg{width:100%;min-width:0;height:auto;display:block;overflow:visible}
+#atlas .plate{border:1px solid #454545;border-top:0;background:#101010}
+#atlas .pair .bridge{width:100%;pointer-events:none}
+#atlas .pair svg text,#atlas dialog svg text{fill:var(--ink);font:var(--weight,400) var(--size,14px) Geist,"Helvetica Neue",sans-serif;letter-spacing:0}
+#atlas .example-note{font-size:13px;color:#aaa;text-align:center;margin:10px auto}
+#atlas dialog{background:#101010;color:#fff;width:min(94vw,480px);max-height:94dvh;border:1px solid #666;padding:0;margin:auto}
+#atlas dialog::backdrop{background:#000c}
+#atlas dialog .compare-head{position:sticky;top:0}
+#atlas section{border-top:1px solid #454545;padding-top:20px;margin-top:32px}
+#atlas h2{margin:0 0 12px}
+#atlas .tech-demo{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:center}
+#atlas .sim{border:1px solid #494949;background:#141414;display:grid;align-content:center;justify-items:center;gap:12px;min-height:184px;padding:12px}
+#atlas .sim strong{font-size:21px}
+#atlas .sim button{min-width:160px;background:#eee;color:#111}
+#atlas .sim button:disabled{background:#333;color:white;cursor:wait}
+#atlas .sim-track{background:#303030;width:160px;height:3px;visibility:hidden}
+#atlas .sim.busy .sim-track{visibility:visible}
+#atlas .sim-track:before{content:"";display:block;background:#fafafa;height:100%;width:40%}
+@media(prefers-reduced-motion:no-preference){#atlas .busy .sim-track:before{animation:atlas-wait 1.1s ease-in-out infinite alternate}}
+@keyframes atlas-wait{to{transform:translateX(150%)}}
+#atlas .tech-demo p,#atlas li{color:#c7c7c7}
+#atlas ul{padding-left:20px;margin:0}
+#atlas li+li{margin-top:8px}
+#atlas .tech-demo p{margin:6px 0 12px}
+#atlas .tech-demo b,#atlas li b{color:#fafafa;font-weight:500}
+@media(max-width:620px){
+ header{padding-inline:12px;height:56px}header>span{display:none}header>b{font-size:12px}
+ .site-switch a{padding:0 9px;font-size:13px}main:has(#atlas:not([hidden])){padding-inline:12px}
+ #atlas .release-line{margin-top:20px}#atlas .topic-switch{margin:14px 0;display:grid;grid-template-columns:repeat(6,1fr)}
+ #atlas .topic-switch button{grid-column:span 2;font-size:13px;padding:4px}
+ #atlas .topic-switch button:nth-child(n+4){grid-column:span 3}
+ #atlas .pair{margin-inline:0;grid-template-columns:minmax(0,1fr) 9% minmax(0,1fr)}
+ .compare-head{padding:0 4px}.compare-head span,#atlas .release-line small{font-size:10px}
+ #atlas .compare-head button{font-size:12px}#atlas .tech-demo{grid-template-columns:1fr;gap:16px}
+}
+#atlas .pair .bridge{align-self:stretch;position:relative;margin-top:45px}
+#atlas .bridge svg{position:absolute;inset:0;height:100%}
+#atlas .plate svg svg,#atlas dialog svg svg{width:320px;height:410px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -391,7 +450,7 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
     <pattern id="ve-w-on" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="8" rx="1.5" style="fill:var(--accent)"/></pattern>
     <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
   </defs>
-</svg><header><b>SPEC OPS</b><span>GTM / v3.1</span></header><main><section><h1>How a lead reaches the city workbook</h1><p>Follow a worksite from discovery to the city workbook. Hover, focus or tap a step to see its evidence, Excel fields and next decisions.</p><nav><a href="#graph">Run graph</a><a href="#validators">Validators</a><a href="#schema">Excel sheets</a><a href="#scores">Scoring</a><a href="#bands">Bands</a><a href="#waterfall">Enrichment</a><a href="#outreach">Outreach</a><a href="#versions">Changelog</a></nav>
+</svg><header><b>SPEC OPS</b><nav class="site-switch" aria-label="Project views"><a href="#pipeline" aria-current="page">GTM pipeline</a><a href="#app-changes">App changes</a></nav><span id="project-version">GTM / v3.1</span></header><main><div id="pipeline"><section><h1>How a lead reaches the city workbook</h1><p>Follow a worksite from discovery to the city workbook. Hover, focus or tap a step to see its evidence, Excel fields and next decisions.</p><nav><a href="#graph">Run graph</a><a href="#validators">Validators</a><a href="#schema">Excel sheets</a><a href="#scores">Scoring</a><a href="#bands">Bands</a><a href="#waterfall">Enrichment</a><a href="#outreach">Outreach</a><a href="#versions">Changelog</a></nav>
 <figure id="graph"><div class="graph-head"><span>RUN GRAPH</span><span>↓ &nbsp; v3.1</span></div><div class="graph-scroll"><div id="flow"><svg id="wires" viewBox="0 0 880 1330" aria-hidden="true"><defs><marker id="route-tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#ddd"/></marker></defs></svg></div></div><figcaption>Each step shows its Excel handoff. The illustrative JSON describes agent state separately. The intake examples use a proposed confidence gate. Solid arrows move work forward. Dashed arrows return for another check. Hover or focus a step to highlight its outgoing paths. On a small screen, swipe the canvas sideways.</figcaption></figure></section>
 <section id="validators"><h2>Validation checkpoints</h2><p>Stop on failure. Fix the reported field and rerun the check.</p><ol class="checks">
 <li><strong>Source list saved</strong><code>workbooks.py sources "$RUN"</code></li>
@@ -440,7 +499,41 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 <article><small>v3 BETA → v3.1 · QUALIFICATION</small><h3>One rubric per lead type replaces per-run weights</h3><p>Green starts at 95/100 for DDS and 85/90 for Factory. Missing phone routes to Degraded. A verified phone with an unresolved pin goes to the research backlog. Green factories alone can earn another 8 points for a named contact and 2 for plant hiring.</p><a href="https://github.com/Skywalker1080/specops-gtm/commit/bd176fa">Tracked v3.1 workflow</a></article>
 <article><small>v2 → v3 BETA · HUMAN REVIEW</small><h3>Source approval and independent review</h3><p>Each beta run proposed its own score bands. Pranav reviewed unverified, Yellow and Red sites before release.</p></article>
 <article><small>v1 → v2 · SITE IDENTITY</small><h3>Score the physical branch before enriching it</h3><p>v1 linked Sources, Businesses and People. v2 retained those workbook tables and added separate staging for deduplication, scoring and feedback. High began at 75 and Medium at 40.</p></article></div></section>
-<section class="refs"><small>VERSION SOURCES</small> <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/pages/gtm-pipeline/history/legacy-workbook.md">Legacy playbook</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/pages/gtm-pipeline/history/v2.md">v2 skill</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/pages/gtm-pipeline/history/v2-qualification.md">v2 qualification</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/pages/gtm-pipeline/history/v3-beta.md">v3 beta excerpts</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/.agents/skills/gtm-v3/SKILL.md">v3.1 skill</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/online-scoring.md">Rubric</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/routing.md">Routing rules</a></section></main>
+<section class="refs"><small>VERSION SOURCES</small> <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/pages/gtm-pipeline/history/legacy-workbook.md">Legacy playbook</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/pages/gtm-pipeline/history/v2.md">v2 skill</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/pages/gtm-pipeline/history/v2-qualification.md">v2 qualification</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/pages/gtm-pipeline/history/v3-beta.md">v3 beta excerpts</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/main/.agents/skills/gtm-v3/SKILL.md">v3.1 skill</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/online-scoring.md">Rubric</a> · <a href="https://github.com/Skywalker1080/specops-gtm/blob/bd176fa/docs/gtm-v3/routing.md">Routing rules</a></section></div><div id="atlas" hidden>
+  <div class="release-line"><small>Release notes</small><small>23 Dec 2026</small></div>
+  <h1>What changed in Field Atlas</h1>
+  <div class="topic-switch" role="group" aria-label="Compare mobile screens">
+    <button data-view="leads" aria-pressed="true">Lead cards</button>
+    <button data-view="tabs" aria-pressed="false">Navigation</button>
+    <button data-view="filters" aria-pressed="false">Filters</button>
+    <button data-view="map" aria-pressed="false">Map</button>
+    <button data-view="notes" aria-pressed="false">Visit notes</button>
+  </div>
+  <figure aria-labelledby="atlas-claim">
+    <figcaption id="atlas-claim" aria-live="polite"></figcaption>
+    <div class="pair">
+      <div><div class="compare-head"><span>Before</span><button data-zoom="old" aria-label="Enlarge previous screen">Enlarge ↗</button></div><div class="plate" id="old-screen"></div></div>
+      <div class="bridge" aria-hidden="true"></div>
+      <div><div class="compare-head"><span>Now</span><button data-zoom="new" aria-label="Enlarge current screen">Enlarge ↗</button></div><div class="plate" id="new-screen"></div></div>
+    </div>
+    <p class="example-note">Illustrated screens with sample leads. Arrows connect the controls that changed.</p>
+  </figure>
+  <dialog aria-labelledby="zoom-title"><div class="compare-head"><span id="zoom-title"></span><button id="close-zoom">Close ×</button></div><div id="zoom-screen"></div></dialog>
+  <section id="technical"><h2>Technical changes</h2>
+    <div class="tech-demo">
+      <div class="sim"><strong>Field Atlas</strong><button id="simulate">Try sign-in</button><div class="sim-track"></div><span class="tech-status" role="status">Demo · No network requests</span></div>
+      <div><h3>One sign-in request at a time</h3><p>On slow connections, the old form gave no feedback. People tapped Sign in again while the first request was still running.</p>
+      <p>Atlas now shows <b>Signing in…</b> immediately. It locks the fields and blocks repeated submissions until the page changes. If the credentials fail, the form reopens with an error.</p></div>
+    </div>
+    <ul><li><b>Map markers regroup as you zoom.</b> A cluster shows the number of leads in an area. Tap to zoom in, or choose a business when several share a pin.</li>
+    <li><b>Directions use the available location evidence.</b> Atlas uses a Google place ID when available. Without one, an approximate pin opens an address search so the operator can check the destination.</li>
+    <li><b>Nearby access still follows hub permissions.</b> The separate tab is gone. Leads already visible to your account can appear in the list with a distance label. Shared editing across hubs is pending approval.</li></ul>
+  </section>
+  <section><h2>Smaller changes</h2>
+    <ul><li>Cards, buttons and labels now have square corners.</li><li>Scores show the number alone, freeing space for the business name.</li><li>The map no longer shows Drop a pin, which only displayed temporary coordinates.</li><li>The sign-in animation stays still when the device requests reduced motion.</li></ul>
+  </section>
+</div>
+</main>
 <script>
 const steps = [
   {
@@ -1059,6 +1152,111 @@ steps.forEach(({name,kind,what,why,input,rules,output,choices},id)=>{
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.station')){pinned=null;inspect(null)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active!==null){nodes[active].button.focus();pinned=null;inspect(null)}});
 inspect(null);
+</script>
+<script>
+(()=>{
+ const app=document.getElementById('atlas'), pipeline=document.getElementById('pipeline');
+ const find=q=>app.querySelector(q);
+ const views={
+  leads:['Call or get directions from the list','Directions used to be inside the lead details. Now you can check the work type and pin accuracy before deciding whether to call or travel.',[[237,192],[276,228]]],
+  tabs:['Reach the main views without swiping','The old tab bar required sideways scrolling. Leads, Map and Progress now stay within thumb reach. More holds updates, feedback and sign-out.',[[64,380]]],
+  filters:['Find a work type without losing your place','Opening the old dropdowns pushed results down. Search inside the filter sheet, then close it to see matching leads and remove individual filters.',[[158,190]]],
+  map:['Pick the right business on a crowded map','Small pins overlapped. Each marker now has a 44-pixel tap target. Groups show a count, and My location helps you see where you are relative to the leads.',[[221,202]]],
+  notes:['Use the whole panel for visit notes','In the first mobile preview, Call and Directions stayed pinned while you scrolled. They now move offscreen with the lead name, leaving room for the visit form and previous notes.',[[192,138],[266,307]]]
+ };
+ const rect=(x,y,w,h,fill='#1b1b1b',stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}"/>`;
+ const label=(x,y,words,size=14,color='#eee',weight=400,align='start')=>`<text x="${x}" y="${y}" text-anchor="${align}" style="--ink:${color};--size:${size}px;--weight:${weight}">${words}</text>`;
+ const mid=(x,y,s,n=14,c='#eee',w=500)=>label(x,y,s,n,c,w,'middle');
+ const path=(d,c='#ddd',w=1.5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+ const field=(x,y,w,s,bright=false)=>rect(x,y,w,34,bright?'#e9e9e9':'#212121','#3b3b3b')+mid(x+w/2,y+22,s,14,bright?'#101010':'#eee');
+ const mark=(y,h)=>rect(6,y,308,h,'none','#fafafa');
+ const heading=now=>label(12,27,'Jaipur Hub',20,'white',600)+(now?'':field(222,5,86,'Sign out'));
+ const topTabs=map=>rect(0,43,320,40)+field(map?64:4,46,58,map?'Map':'List',true)+mid(map?31:93,68,map?'List':'Map')+mid(168,68,'Progress')+mid(248,68,'Nearby')+mid(302,69,'›',22);
+ const search=y=>field(10,y,204,'Name or area')+field(220,y,90,'Filters');
+ const types=y=>field(10,y,150,'DDS    24',true)+field(160,y,150,'Factory    8');
+ const dock=map=>{
+  const symbols=['M-9 -6h2m4 0H9M-9 0h2m4 0H9M-9 6h2m4 0H9','M-9 -7l6 -2 6 2 6 -2v16l-6 2-6-2-6 2zM-3 -9v16M3 -7v16','M-7 7V0M0 7V-8M7 7V-3','M-8 0h2M-1 0h2M6 0h2'];
+  return rect(0,354,320,56,'#171717')+rect(map?80:0,354,80,56,'#282828')+rect(map?80:0,354,80,2,'#fff')+
+   ['Leads','Map','Progress','More'].map((s,i)=>`<g transform="translate(${40+i*80} 375)">${path(symbols[i])}</g>`+mid(40+i*80,399,s,13)).join('');
+ };
+ function leadList(now,nav){
+  const y=now?129:177;
+  let out=heading(now)+(now?'':topTabs(false))+search(now?44:91)+types(now?86:134);
+  for(let i=0;i<2;i++){
+   const top=y+i*(now?131:122),name=i?'North Star Labs':'Aravali Auto Works',score=i?'79':'92';
+   out+=rect(10,top,300,now?124:120,'#191919','#313131');
+   if(now){
+    out+=label(20,top+23,name,17,'#fff',600)+rect(265,top+6,35,24,'#343434')+mid(282,top+23,score)+label(20,top+42,i?'Sitapura · Jaipur':'Mansarovar · Jaipur',13,'#bbb');
+    out+=rect(20,top+51,89,23,'#192d44')+mid(64,top+67,i?'Wet lab':'Auto repair',13,'#a4d1ff')+rect(115,top+51,79,23,i?'#3b2d18':'#153629')+mid(154,top+67,i?'Area only':'Map pin',13,i?'#ffd18a':'#8ce4b9')+rect(200,top+51,73,23,'#343434')+mid(236,top+67,i?'Verify':'Priority',13);
+    out+=field(20,top+82,123,'Call')+field(150,top+82,150,i?'Find address':'Directions');
+   }else{
+    out+=label(20,top+20,'Jaipur',13,'#bbb')+label(204,top+20,'Score '+score+'/100',13)+label(20,top+44,name,17,'white',600)+label(20,top+64,i?'Wet lab · Area only':'Auto repair · Map pin',14,'#bbb')+label(20,top+83,i?'Field verification required':'High priority',13,'#bbb')+label(20,top+106,'•••••  •••••',14)+rect(242,top+87,56,26,'#eee')+mid(270,top+105,'Call',13,'#111');
+   }
+  }
+  out+=now?dock(false):'';
+  return out+(nav?mark(now?355:43,now?53:40):mark(y,now?124:120));
+ }
+ function filters(now){
+  if(now)return leadList(true,false)+rect(0,0,320,410,'#000b')+rect(0,119,320,291,'#191919','#555')+label(16,150,'Work type',20,'#fff',600)+label(287,150,'×',21)+rect(14,169,292,42,'#0d0d0d','#777')+label(24,196,'rep│',16)+field(14,226,292,'Auto repair')+field(14,268,292,'Electronics repair')+field(14,310,292,'Machine repair')+field(14,360,292,'Back to filters')+mark(165,51);
+  return heading(false)+topTabs(false)+field(10,91,206,'Name or area')+field(222,91,88,'Done')+field(10,138,120,'Jaipur   ▾')+field(138,138,172,'All types of work  ▾')+label(14,203,'□  Has a map pin')+types(222)+rect(10,266,300,144)+label(20,299,'Aravali Auto Works',17)+label(20,323,'Auto repair · Map pin')+label(20,349,'High priority')+mark(133,45);
+ }
+ function streets(now){
+  let out=rect(10,0,300,410,'#cbc9c2');
+  for(let i=0;i<8;i++)for(let j=0;j<10;j++)out+=rect(15+37*i,9+j*42,28,30,(i+j)%3?'#bcbab3':'#aeaca6','#aaa8a1');
+  const roads='M8 302L156 211 217 185 312 142M41 0L95 161 159 215 222 410M10 103L310 310M237 0L207 106 292 410';
+  out+=path(roads,'#a7a59f',13)+path(roads,'#f4f3ef',10);
+  out+=rect(10,0,300,410,'none','#aaa')+rect(0,0,10,410,'#101010')+rect(310,0,10,410,'#101010');
+  const dot=(x,y)=>rect(x-5,y-5,10,10,'#242424','#fff');
+  return out+(now?rect(138,184,38,38,'#202833','#fff')+mid(157,209,'4',17,'white',600)+rect(65,255,17,17,'#192536','white')+rect(210,285,17,17,'#192536','white'):dot(145,220)+dot(152,224)+dot(155,216)+dot(160,218)+dot(70,255)+dot(214,290));
+ }
+ function mapView(now){
+  const y=now?88:134;
+  return streets(now)+rect(0,0,320,y,'#101010')+heading(now)+(now?'':topTabs(true))+search(now?44:91)+field(18,y+9,now?119:82,now?'Within 30 km':'All pins')+(now?'':field(107,y+9,105,'Drop a pin'))+field(259,y+9,42,'+')+field(259,y+43,42,'−')+(now?field(259,y+89,42,'◎')+dock(true):'')+rect(129,now?175:197,56,51,'none','#222');
+ }
+ function notes(now){
+  let out=streets(now)+rect(0,0,320,89,'#101010')+heading(now)+search(44);
+  if(!now)return out+rect(10,88,300,266,'#191919')+label(20,116,'Jaipur · Auto repair',13,'#bbb')+label(180,116,'Map ↓    Full ↑     ×',14)+label(20,148,'Aravali Auto Works',17,'white',600)+field(20,162,120,'Call')+field(148,162,150,'Directions',true)+mark(91,117)+label(20,238,'Visit notes',17,'#eee',600)+label(20,265,'Who did you speak to?',14)+rect(20,274,280,33,'#101010','#555')+label(20,332,'Who visited?',14)+rect(20,341,280,33,'#101010','#555')+dock(true);
+  return out+rect(10,88,300,266,'#191919')+label(20,119,'Visit notes',17,'#eee',600)+label(20,146,'Who did you speak to?',14)+rect(20,154,280,33,'#101010','#555')+label(20,209,'Who visited?',14)+rect(20,217,280,33,'#101010','#555')+label(20,273,'What happened on the visit?',14)+rect(20,282,280,57,'#101010','#555')+mark(91,257)+dock(true);
+ }
+ function compare(key){
+  const [title,why,arrows]=views[key];
+  find('.compare-head span').textContent=key==='notes'?'Preview':'Before';
+  find('#atlas-claim').innerHTML='<strong>'+title+'</strong>'+why;
+  app.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===key)));
+  for(const now of [false,true]){
+   const drawing=key==='filters'?filters(now):key==='map'?mapView(now):key==='notes'?notes(now):leadList(now,key==='tabs');
+   const name=(now?'Now':key==='notes'?'First preview':'Before')+' · '+find('[data-view="'+key+'"]').textContent;
+   find(now?'#new-screen':'#old-screen').innerHTML=`<svg viewBox="0 0 320 410" role="img" aria-label="${name}"><title>${name}</title><svg width="320" height="410" style="overflow:hidden">${drawing}</svg></svg>`;
+  }
+  find('.bridge').innerHTML='<svg viewBox="0 0 88 410" preserveAspectRatio="none">'+arrows.map(([a,b])=>path('M0 '+a+' H20 L68 '+b+' H85 M76 '+(b-7)+' L85 '+b+' L76 '+(b+7),'#f3f3f3',2.5)).join('')+'</svg>';
+ }
+ app.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>compare(b.dataset.view));
+ app.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
+   const graphic=find('#'+b.dataset.zoom+'-screen svg');
+   find('#zoom-title').textContent=graphic.getAttribute('aria-label');
+   find('#zoom-screen').replaceChildren(graphic.cloneNode(true));find('dialog').showModal();
+ });
+ find('#close-zoom').onclick=()=>find('dialog').close();
+ const demo=find('#simulate'),status=find('.tech-status');
+ demo.onclick=()=>{
+   if(demo.disabled)return;
+   demo.disabled=true;demo.textContent='Signing in…';status.textContent='Repeat taps blocked';demo.parentElement.classList.add('busy');
+   setTimeout(()=>{demo.disabled=false;demo.textContent='Replay sign-in';status.textContent='Demo complete · No data sent';demo.parentElement.classList.remove('busy')},3000);
+ };
+ function route(){
+   const isApp=['#app-changes','#technical'].includes(location.hash);
+   pipeline.hidden=isApp;app.hidden=!isApp;
+   document.querySelectorAll('.site-switch a').forEach(link=>{
+     if((link.hash==='#app-changes')===isApp)link.setAttribute('aria-current','page');
+     else link.removeAttribute('aria-current');
+   });
+   document.getElementById('project-version').textContent=isApp?'ATLAS / MOBILE':'GTM / v3.1';
+   document.title=(isApp?'App changes':'GTM pipeline')+' · SPEC OPS';
+   if(location.hash==='#app-changes'||location.hash==='#pipeline')window.scrollTo(0,0);
+   else if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+ }
+ compare('leads');route();window.addEventListener('hashchange',route);
+})();
 </script><script data-ve-kit>
 // Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply
 // to the agent. Kit pages turn on page replies with veReply.page(); plan.js builds its own response on the same parts.
