@@ -442,6 +442,19 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 #atlas .pair .bridge{align-self:stretch;position:relative;margin-top:45px}
 #atlas .bridge svg{position:absolute;inset:0;height:100%}
 #atlas .plate svg svg,#atlas dialog svg svg{width:320px;height:410px}
+#graph .graph-head{align-items:center;gap:12px;padding:6px 12px}
+.graph-head label{display:flex;align-items:center;gap:10px}
+.graph-head select,.graph-head button{background:#181818;color:#eee;border:1px solid #575757;border-radius:0;padding:6px 10px;min-height:34px;font:500 13px Geist,sans-serif}
+.graph-head button{min-width:70px}
+.graph-head button:hover,.graph-head select:hover{border-color:white}
+#flow-stage{flex:1;letter-spacing:0;color:#ddd;font:13px Geist,sans-serif}
+#flow:not(:has(.open)) .receiving .stop{border-color:#fff;background:#2b2b2b}
+#flow:has(.open) #request-pulse{visibility:hidden}
+@media(max-width:620px){
+ #graph .graph-head{flex-wrap:wrap;gap:6px;padding:8px}
+ .graph-head select,.graph-head button{min-height:44px;padding-inline:6px}
+ #flow-stage{order:3;flex-basis:100%}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -451,7 +464,10 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
     <pattern id="ve-w-off" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="7" height="7" rx="1.5" style="fill:none;stroke:var(--text-dim)"/></pattern>
   </defs>
 </svg><header><b>SPEC OPS</b><nav class="site-switch" aria-label="Project views"><a href="#pipeline" aria-current="page">GTM pipeline</a><a href="#app-changes">App changes</a></nav><span id="project-version">GTM / v3.1</span></header><main><div id="pipeline"><section><h1>How a lead reaches the city workbook</h1><p>Follow a worksite from discovery to the city workbook. Hover, focus or tap a step to see its evidence, Excel fields and next decisions.</p><nav><a href="#graph">Run graph</a><a href="#validators">Validators</a><a href="#schema">Excel sheets</a><a href="#scores">Scoring</a><a href="#bands">Bands</a><a href="#waterfall">Enrichment</a><a href="#outreach">Outreach</a><a href="#versions">Changelog</a></nav>
-<figure id="graph"><div class="graph-head"><span>RUN GRAPH</span><span>↓ &nbsp; v3.1</span></div><div class="graph-scroll"><div id="flow"><svg id="wires" viewBox="0 0 880 1330" aria-hidden="true"><defs><marker id="route-tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#ddd"/></marker></defs></svg></div></div><figcaption>Each step shows its Excel handoff. The illustrative JSON describes agent state separately. The intake examples use a proposed confidence gate. Solid arrows move work forward. Dashed arrows return for another check. Hover or focus a step to highlight its outgoing paths. On a small screen, swipe the canvas sideways.</figcaption></figure></section>
+<figure id="graph"><div class="graph-head">
+  <label>EXAMPLE <select id="flow-route" aria-label="Example request route"><option value="dds">Green DDS</option><option value="factory">Green factory</option></select></label>
+  <span id="flow-stage"></span><button id="flow-toggle" aria-controls="flow">Play</button>
+</div><div class="graph-scroll"><div id="flow"><svg id="wires" viewBox="0 0 880 1330" aria-hidden="true"><defs><marker id="route-tip" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#ddd"/></marker></defs></svg></div></div><figcaption>The moving square follows one example request through approval and publication. Pause it or inspect a step to see the Excel handoff. The illustrative JSON describes agent state separately. The intake examples use a proposed confidence gate. Solid arrows move work forward. Dashed arrows return for another check. Hover or focus a step to highlight its outgoing paths. On a small screen, swipe the canvas sideways.</figcaption></figure></section>
 <section id="validators"><h2>Validation checkpoints</h2><p>Stop on failure. Fix the reported field and rerun the check.</p><ol class="checks">
 <li><strong>Source list saved</strong><code>workbooks.py sources "$RUN"</code></li>
 <li><strong>Raw TAM saved</strong><code>workbooks.py tam "$RUN"</code></li>
@@ -1073,9 +1089,9 @@ steps.forEach((step,from)=>step.choices.forEach(([condition,to])=>{
  const group=svgPart('g',{class:'track'+(back?' return':'')},svg);
  svgPart('title',{},group).textContent=step.name+' → '+condition+' → '+steps[to].name;
  svgPart('path',{class:'halo',d},group);
- svgPart('path',{class:'line',d,'marker-end':'url(#route-tip)'},group);
+ const line=svgPart('path',{class:'line',d,'marker-end':'url(#route-tip)'},group);
  if(label)svgPart('text',{x:lx,y:ly},group).textContent=label;
- tracks.push({group,from});
+ tracks.push({group,from,to,line});
 }));
 const gates=[
  [174,'Sources validator', 'After saving sources.xlsx and before extraction'],
@@ -1096,6 +1112,7 @@ let active=null;
 let pinned=null;
 function inspect(id){
  active=id;
+ syncRequest();
  tracks.forEach(({group,from})=>{group.classList.toggle("muted",id!==null && from!==id);group.classList.toggle("selected",id===from)});
  nodes.forEach(({box,button,panel},i)=>{
   box.classList.toggle('open',i===id);
@@ -1149,6 +1166,68 @@ steps.forEach(({name,kind,what,why,input,rules,output,choices},id)=>{
  box.onfocusout=e=>{if(!box.contains(e.relatedTarget)&&pinned!==id)inspect(pinned)};
  button.onclick=()=>{pinned=pinned===id?null:id;inspect(pinned)};
 });
+function requestFlow(){
+ const toggle=el('flow-toggle'),route=el('flow-route'),stage=el('flow-stage');
+ const scroller=flow.parentElement;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const pulse=svgPart('g',{id:'request-pulse','pointer-events':'none'},svg);
+ svgPart('rect',{x:-9,y:-9,width:18,height:18,fill:'#fff',opacity:.18},pulse);
+ svgPart('rect',{x:-5,y:-5,width:10,height:10,fill:'#fff',stroke:'#111','stroke-width':1.5},pulse);
+ let playing=!reduced.matches,visible=false,frame=0,previous=0,elapsed=0,index=0,journey=[];
+ function reset(){
+  const ids=[0,1,2,3,4,5,6,7,...(route.value==='factory'?[10]:[]),11,12];
+  journey=ids.map((id,i)=>{
+   const edge=tracks.find(t=>t.from===id&&t.to===ids[i+1]);
+   const length=edge?.line.getTotalLength()||0;
+   return {id,line:edge?.line,length,duration:length?Math.max(480,length*5):0};
+  });
+  index=elapsed=previous=0;
+  paint();
+ }
+ function paint(){
+  const {id,line,length,duration}=journey[index];
+  const moving=line&&elapsed>=650;
+  if(!elapsed){
+   nodes.forEach(({box},i)=>box.classList.toggle('receiving',i===id));
+   stage.textContent=steps[id].name;
+  }
+  pulse.style.display=moving?'':'none';
+  if(moving){
+   const p=line.getPointAtLength(length*(elapsed-650)/duration);
+   pulse.setAttribute('transform','translate('+p.x+' '+p.y+')');
+  }
+ }
+ function advance(time){
+  if(previous)elapsed+=Math.min(time-previous,80);
+  previous=time;
+  const step=journey[index];
+  if(elapsed>=(step.line?650+step.duration:1800)){
+   index=(index+1)%journey.length;elapsed=0;
+  }
+  paint();
+  frame=requestAnimationFrame(advance);
+ }
+ function sync(){
+  cancelAnimationFrame(frame);previous=0;
+  toggle.textContent=playing?'Pause':'Play';
+  if(playing&&visible&&!document.hidden&&active===null)frame=requestAnimationFrame(advance);
+ }
+ toggle.onclick=()=>{playing=!playing;sync()};
+ route.onchange=()=>{reset();sync()};
+ reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;sync()}});
+ document.addEventListener('visibilitychange',sync);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(flow);
+ let narrow=false;
+ new ResizeObserver(()=>{
+  if(!scroller.clientWidth)return;
+  const clipped=scroller.scrollWidth>scroller.clientWidth;
+  if(clipped&&!narrow)scroller.scrollLeft=(scroller.scrollWidth-scroller.clientWidth)/2;
+  narrow=clipped;
+ }).observe(scroller);
+ reset();sync();
+ return sync;
+}
+const syncRequest=requestFlow();
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.station')){pinned=null;inspect(null)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active!==null){nodes[active].button.focus();pinned=null;inspect(null)}});
 inspect(null);
